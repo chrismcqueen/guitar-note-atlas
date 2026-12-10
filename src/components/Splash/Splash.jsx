@@ -54,7 +54,8 @@ const Splash = ({ setLoading, error, onRetry, stalled, onContinue }) => {
             scale: { ...initialValue.scale, ...saved.scale },
             options: { ...initialValue.options, ...saved.options },
           };
-        } else {
+        } else if (!cancelled && !preferencesApplied.current) {
+          // A read abandoned by Continue must not overwrite later changes.
           void storeGlobalState(initialValue).catch(() => {});
         }
       } catch (_) {

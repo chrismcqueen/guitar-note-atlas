@@ -142,7 +142,9 @@ export const AudioPlaybackProvider = ({ children }) => {
         if (Date.now() > deadline) throw new Error("Audio took too long to load.");
         await new Promise((resolve) => setTimeout(resolve, 25));
       }
-      if (!running.current) await player.seekTo(0, 0, 0);
+      // iOS resolves seekTo only from AVPlayer's completion handler; bound it so
+      // a seek that never completes surfaces the audio Retry instead of hanging.
+      if (!running.current) await withTimeout(player.seekTo(0, 0, 0), 3000);
     }));
   }, []);
 
