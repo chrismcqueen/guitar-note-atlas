@@ -1,0 +1,4 @@
+== before (main 7e5f7bd)
+2026-12-09 22:55:04.900 Df SpringBoard[82656:f9970d] [com.apple.SpringBoard:Common] Handling OpenURL from GuitarAtlas:83527: https://apps.apple.com/us/app/guitar-note-atlas/id971847390
+== after (combined branch batch/gna-46-53, includes PR #58 commit)
+2026-12-09 22:57:44.083 Df SpringBoard[82656:f9970d] [com.apple.SpringBoard:Common] Handling OpenURL from GuitarAtlas:87950: https://apps.apple.com/us/app/guitar-note-atlas/id971847390

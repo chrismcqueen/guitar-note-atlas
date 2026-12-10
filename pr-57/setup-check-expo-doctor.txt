@@ -1,0 +1,71 @@
+# Edge-to-edge setup check evidence
+# Generated 2026-12-09 22:43 CST on the Air
+
+## main (origin/main 7e5f7bd) - npx expo-doctor --verbose
+✔ Check that local environment files are not committed
+✔ Check package.json for common issues
+✔ Check Expo config for common issues
+✔ Check for overridden dependencies
+✔ Check for Expo SDK versions affected by Hermes V1 regressions
+✔ Check if the project meets version requirements for submission to app stores
+✔ Check for lock file
+✔ Check dependencies for packages that should not be installed directly
+✔ Check for app config fields that may not be synced in a non-CNG project
+✔ Check for issues with Metro config
+✔ Check that required peer dependencies are installed
+✔ Check native tooling versions
+✖ Check Expo config (app.json/ app.config.js) schema
+✔ Check npm/yarn versions
+✔ Check for common project setup issues
+✖ Check that packages match versions required by installed Expo SDK
+✔ Check that native modules do not use incompatible support packages
+✔ Check that @expo/vector-icons package is not installed together with other potentially conflicting icon packages.
+✔ Check that no duplicate dependencies are installed
+✔ Validate packages against React Native Directory package metadata
+✔ Check for legacy global CLI installed locally
+19/21 checks passed. 2 checks failed. Possible issues detected:
+✖ Check Expo config (app.json/ app.config.js) schema
+ Field: android - should NOT have additional property 'edgeToEdgeEnabled'.
+✖ Check that packages match versions required by installed Expo SDK
+exit 1
+
+## PR #57 branch (907b3bf) - npx expo-doctor --verbose
+✔ Check that local environment files are not committed
+✔ Check package.json for common issues
+✔ Check Expo config for common issues
+✔ Check for overridden dependencies
+✔ Check for Expo SDK versions affected by Hermes V1 regressions
+✔ Check for lock file
+✔ Check dependencies for packages that should not be installed directly
+✔ Check for issues with Metro config
+✔ Check if the project meets version requirements for submission to app stores
+✔ Check for app config fields that may not be synced in a non-CNG project
+✔ Check native tooling versions
+✔ Check for common project setup issues
+✔ Check Expo config (app.json/ app.config.js) schema
+✔ Check that required peer dependencies are installed
+✔ Check npm/yarn versions
+✖ Check that packages match versions required by installed Expo SDK
+✔ Check that no duplicate dependencies are installed
+✔ Validate packages against React Native Directory package metadata
+✔ Check that @expo/vector-icons package is not installed together with other potentially conflicting icon packages.
+✔ Check that native modules do not use incompatible support packages
+✔ Check for legacy global CLI installed locally
+20/21 checks passed. 1 checks failed. Possible issues detected:
+✖ Check that packages match versions required by installed Expo SDK
+exit 1
+
+## Combined batch branch (batch/gna-46-53) - npx expo-doctor
+20/21 checks passed. 1 checks failed. Possible issues detected:
+✖ Check that packages match versions required by installed Expo SDK
+
+## expo prebuild --platform android --clean
+main:   EDGE_TO_EDGE_PLUGIN: `edgeToEdgeEnabled` customization is no longer available - Android 16 makes edge-to-edge mandatory. Remove the `edgeToEdgeEnabled` entry from your app.json/app.config.js.
+PR #57: 
+PR #57 prebuild edge warnings: 0
+
+## Generated android/ project diff (main vs PR #57, excluding build outputs)
+identical
+
+## Debug APK contents (arm64) main vs PR #57
+Differences: assets/app.config (embedded Expo config: main has "edgeToEdgeEnabled": true, PR #57 does not), build-id notes in native .so files, resources.arsc (react_native_dev_server_port 8081 vs 8082).
