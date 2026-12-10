@@ -339,7 +339,7 @@ export const AudioPlaybackProvider = ({ children }) => {
     setSettings(previous => previous.accompaniment === mode ? previous : { ...previous, accompaniment: mode });
   }, []);
   const value = {
-    audioReady, startupError, retryAudioLoad,
+    audioReady, settingsLoaded, startupError, retryAudioLoad,
     activeNote, countInBeat, countInPending, error, isLoading, isPlaying, popoverOpen, overview, ...settings,
     loopEnabled: settings.loop, sequenceEmpty: plan.notes.length === 0,
     canPlay: (config.notesEnabled && plan.notes.length > 0) || config.accompaniment !== "off",

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useFonts } from "expo-font";
 import { useKeepAwake } from "expo-keep-awake";
 import { Animated, Easing, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context";
 
 import Header from "./src/components/Header";
 import Menu from "./src/components/Menu";
@@ -16,6 +16,7 @@ import { AudioPlaybackProvider, AudioPlaybackStore } from "./src/components/Audi
 import { OverlayStore, Store, StoreProvider } from "./Store";
 import { storeGlobalState } from "./src/utils/functions";
 import { getOptionsDrawerWidth } from "./src/utils/screenBounds.mjs";
+import { getStartupStatus, STARTUP_WATCHDOG_MS } from "./src/utils/startupWatchdog.mjs";
 import { theme } from "./src/utils/theme";
 import {
   getWelcomeMessage,
@@ -27,7 +28,7 @@ import {
 export default function App() {
   useKeepAwake();
 
-  let [fontsLoaded] = useFonts({
+  let [fontsLoaded, fontError] = useFonts({
     blackout: require("./src/utils/fonts/Blackout-Midnight.ttf"),
     basicManual: require("./src/utils/fonts/SVBasicManual-Bold.ttf"),
     jrHand: require("./src/utils/fonts/jr-hand.ttf"),
@@ -37,22 +38,52 @@ export default function App() {
   });
 
   return (
-    <SafeAreaProvider style={styles.safeAreaProvider}>
+    // Initial metrics let the first frame paint the custom splash. Without
+    // them the provider renders nothing until native insets arrive, and iOS
+    // briefly shows the white root view after its launch screen.
+    <SafeAreaProvider initialMetrics={initialWindowMetrics} style={styles.safeAreaProvider}>
       <StatusBar hidden />
       <RotatedViewport>
         <StoreProvider>
-          <AudioPlaybackProvider><AppStartup fontsLoaded={fontsLoaded} /></AudioPlaybackProvider>
+          <AudioPlaybackProvider><AppStartup fontsReady={fontsLoaded || !!fontError} /></AudioPlaybackProvider>
         </StoreProvider>
       </RotatedViewport>
     </SafeAreaProvider>
   );
 }
 
-const AppStartup = ({ fontsLoaded }) => {
+const AppStartup = ({ fontsReady }) => {
   const [loading, setLoading] = useState(true);
-  const { audioReady, startupError, retryAudioLoad } = React.useContext(AudioPlaybackStore);
-  if (!fontsLoaded || loading || !audioReady) {
-    return <Splash setLoading={setLoading} error={startupError} onRetry={retryAudioLoad} />;
+  const [timedOut, setTimedOut] = useState(false);
+  const [continued, setContinued] = useState(false);
+  const { audioReady, settingsLoaded, startupError, retryAudioLoad } = React.useContext(AudioPlaybackStore);
+  const status = getStartupStatus({
+    fontsReady,
+    preferencesReady: !loading,
+    audioSettingsReady: settingsLoaded,
+    audioReady,
+    audioError: !!startupError,
+    timedOut,
+    continued,
+  });
+  const ready = status === "ready";
+
+  useEffect(() => {
+    if (ready) return undefined;
+    const timer = setTimeout(() => setTimedOut(true), STARTUP_WATCHDOG_MS);
+    return () => clearTimeout(timer);
+  }, [ready]);
+
+  if (!ready) {
+    return (
+      <Splash
+        setLoading={setLoading}
+        error={status === "audioError" ? startupError : ""}
+        onRetry={retryAudioLoad}
+        stalled={status === "stalled"}
+        onContinue={() => setContinued(true)}
+      />
+    );
   }
   return <AppContent />;
 };
