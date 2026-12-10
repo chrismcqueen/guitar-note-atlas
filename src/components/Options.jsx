@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { StyleSheet, Text, View, Animated, Platform, Pressable, ScrollView } from "react-native";
 import * as Linking from "expo-linking";
 
@@ -8,6 +8,19 @@ import { storeGlobalState } from "../utils/functions";
 import { pressedOpacity } from "../utils/pressable";
 import { getOptionsDrawerWidth } from "../utils/screenBounds.mjs";
 import { KEY_NAVIGATION_MODES } from "../utils/keyNavigation.mjs";
+import { getStoreListing } from "../utils/storeListing.mjs";
+
+const STORE_OPEN_FAILED_MESSAGE = "Couldn't open the store. Try again later.";
+
+// Never throws or rejects (e.g. no store or mail app installed); resolves to whether it opened.
+const openExternal = async (url) => {
+  try {
+    await Linking.openURL(url);
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 const Options = ({ interactionDisabled = false, mounted, transition, viewport }) => {
   const { dimensions, insets, setShowTutorial, globalState, setGlobalState } = useContext(Store);
@@ -24,6 +37,9 @@ const Options = ({ interactionDisabled = false, mounted, transition, viewport })
     : isShortViewport
       ? Math.max(insets.bottom + 16, 44)
       : Math.max(insets.bottom, 16);
+
+  const storeListing = getStoreListing(Platform.OS);
+  const [storeOpenFailed, setStoreOpenFailed] = useState(false);
 
   const options = ["View Tutorial", "Show Scale Degrees", "Enable Bass Mode", "Enable Left Hand", "Enable 4ths/5ths Mode", "Hide Anchor Frets", "Flip Upside Down", "Rate Us", "Give Us Feedback"];
 
@@ -93,11 +109,12 @@ const Options = ({ interactionDisabled = false, mounted, transition, viewport })
         toggleCircleNavigation();
         break;
       case "Rate Us":
-        Linking.openURL("https://apps.apple.com/us/app/guitar-note-atlas/id971847390");
-        // TODO: android/google play url
+        if (storeListing.url) {
+          openExternal(storeListing.url).then((opened) => setStoreOpenFailed(!opened));
+        }
         break;
       case "Give Us Feedback":
-        Linking.openURL("mailto:guitarnoteatlas@gmail.com?subject=Feedback!");
+        openExternal("mailto:guitarnoteatlas@gmail.com?subject=Feedback!");
     }
   };
 
@@ -152,11 +169,29 @@ const Options = ({ interactionDisabled = false, mounted, transition, viewport })
             >
               {options.map((option, i) => {
                 const selected = isSelected(option);
+                if (option === "Rate Us" && !storeListing.url) {
+                  const message = storeListing.unavailableMessage;
+                  return (
+                    <View
+                      accessible
+                      accessibilityLabel={`Rate Us, ${message.charAt(0).toLowerCase()}${message.slice(1)}`}
+                      key={i}
+                      style={[styles.itemRow, isTablet && styles.tabletItemRow]}
+                    >
+                      <Text style={styles.item}>{option}</Text>
+                      <Text style={styles.secondary}>{message}</Text>
+                    </View>
+                  );
+                }
                 return (
                 <Pressable android_disableSound accessibilityRole="button" key={i} onPress={() => handlePress(option)} style={pressedOpacity}>
                   <View style={[styles.itemRow, isTablet && styles.tabletItemRow]}>
                     <Text style={styles.item}>{option}</Text>
-                    {option === "Rate Us" ? (
+                    {option === "Rate Us" && storeOpenFailed ? (
+                      <Text accessibilityLiveRegion="polite" style={styles.secondary}>
+                        {STORE_OPEN_FAILED_MESSAGE}
+                      </Text>
+                    ) : option === "Rate Us" ? (
                       <Text
                         accessibilityLabel="five stars"
                         numberOfLines={1}
@@ -238,6 +273,15 @@ const styles = StyleSheet.create({
   },
   tabletItemRow: {
     minHeight: 48,
+  },
+  secondary: {
+    color: theme.colors.white,
+    flexShrink: 1,
+    fontFamily: "proletarsk",
+    fontSize: 14,
+    marginLeft: 8,
+    maxWidth: "50%",
+    textAlign: "right",
   },
   checkmark: {
     color: theme.colors.white,
