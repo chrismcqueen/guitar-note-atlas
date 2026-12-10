@@ -56,7 +56,7 @@ const AppStartup = ({ fontsReady }) => {
   const [loading, setLoading] = useState(true);
   const [timedOut, setTimedOut] = useState(false);
   const [continued, setContinued] = useState(false);
-  const { audioReady, settingsLoaded, startupError, retryAudioLoad } = React.useContext(AudioPlaybackStore);
+  const { audioReady, settingsLoaded, skipSettingsLoad, startupError, retryAudioLoad } = React.useContext(AudioPlaybackStore);
   const status = getStartupStatus({
     fontsReady,
     preferencesReady: !loading,
@@ -81,7 +81,7 @@ const AppStartup = ({ fontsReady }) => {
         error={status === "audioError" ? startupError : ""}
         onRetry={retryAudioLoad}
         stalled={status === "stalled"}
-        onContinue={() => setContinued(true)}
+        onContinue={() => { skipSettingsLoad(); setContinued(true); }}
       />
     );
   }

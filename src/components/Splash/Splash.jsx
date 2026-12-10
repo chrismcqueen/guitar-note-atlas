@@ -60,7 +60,8 @@ const Splash = ({ setLoading, error, onRetry, stalled, onContinue }) => {
       } catch (_) {
         // An unreadable preference must not prevent the app from starting.
       }
-      if (cancelled) return;
+      // After Continue applied the defaults, a late read must not replace them.
+      if (cancelled || preferencesApplied.current) return;
       preferencesApplied.current = true;
       setGlobalState(next);
       setShowTutorialPrompt(!next.displayedTutorial);

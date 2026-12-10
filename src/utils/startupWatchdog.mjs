@@ -9,8 +9,10 @@ export const STARTUP_CONTINUE_LABEL = "Continue";
 
 /**
  * Returns "ready", "audioError", "stalled" or "loading".
- * A stall is reported only for steps the audio Retry cannot recover; while
- * only audio is pending, its own timeouts decide.
+ * A stall is reported only for steps the audio Retry cannot recover (fonts,
+ * saved preferences, audio settings), even if audio has also failed. Continue
+ * stops waiting for those steps only: audio then loads with default settings
+ * and keeps its own deadlines and Retry.
  */
 export function getStartupStatus({
   fontsReady,
@@ -21,8 +23,9 @@ export function getStartupStatus({
   timedOut,
   continued,
 }) {
-  if (continued || (fontsReady && preferencesReady && audioReady)) return "ready";
+  const stepsReady = continued || (fontsReady && preferencesReady && audioSettingsReady);
+  if (stepsReady && audioReady) return "ready";
+  if (timedOut && !stepsReady) return "stalled";
   if (audioError) return "audioError";
-  if (timedOut && !(fontsReady && preferencesReady && audioSettingsReady)) return "stalled";
   return "loading";
 }

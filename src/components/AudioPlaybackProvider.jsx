@@ -103,7 +103,9 @@ export const AudioPlaybackProvider = ({ children }) => {
           loop: (await AsyncStorage.getItem("audioLoopEnabled")) !== "false",
         };
         const value = { ...DEFAULTS, ...legacy, ...(saved ? JSON.parse(saved) : {}) };
-        if (!cancelled) setSettings({ ...value, tempo: clampTempo(value.tempo), noteRate: normalizeNoteRate(value.noteRate),
+        // readySettings is already set if Continue abandoned this read: keep
+        // the defaults and any changes made since.
+        if (!cancelled && !readySettings.current) setSettings({ ...value, tempo: clampTempo(value.tempo), noteRate: normalizeNoteRate(value.noteRate),
           notesVolume: clampVolume(value.notesVolume), accompanimentVolume: clampVolume(value.accompanimentVolume),
           accompaniment: ["off", "metronome", "drums"].includes(value.accompaniment) ? value.accompaniment : "off" });
       } catch (_) {} finally {
@@ -114,6 +116,13 @@ export const AudioPlaybackProvider = ({ children }) => {
     const listener = AppState.addEventListener("change", (state) => { if (state !== "active") stop(); });
     return () => { cancelled = true; listener.remove(); };
   }, [stop]);
+  // Startup Continue: stop waiting for a stalled settings read and use the
+  // defaults, so audio can load and later changes are saved.
+  const skipSettingsLoad = useCallback(() => {
+    if (readySettings.current) return;
+    readySettings.current = true;
+    setSettingsLoaded(true);
+  }, []);
   useEffect(() => {
     if (readySettings.current) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(settings)).catch(() => {});
   }, [settings]);
@@ -339,7 +348,7 @@ export const AudioPlaybackProvider = ({ children }) => {
     setSettings(previous => previous.accompaniment === mode ? previous : { ...previous, accompaniment: mode });
   }, []);
   const value = {
-    audioReady, settingsLoaded, startupError, retryAudioLoad,
+    audioReady, settingsLoaded, skipSettingsLoad, startupError, retryAudioLoad,
     activeNote, countInBeat, countInPending, error, isLoading, isPlaying, popoverOpen, overview, ...settings,
     loopEnabled: settings.loop, sequenceEmpty: plan.notes.length === 0,
     canPlay: (config.notesEnabled && plan.notes.length > 0) || config.accompaniment !== "off",
