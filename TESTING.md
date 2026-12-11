@@ -74,6 +74,59 @@ Checked and fine:
 - Not verified: audio sound and playback quality; every option combination; every scale and key (only a small sample); behavior on other Android versions; a loading state of the audio player; battery, memory and long-run speed; a screen reader or large font size on the phones. The tablet had system font scale 1.15; the phones had 1.0.
 - Real-device screenshots, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
 
+## iOS simulators for #12 — December 11, 2026
+
+**These are simulators. They are not physical iPhones or iPads.** Phase 2 of the #12 regression pass. Simulator results do not replace a check on real hardware.
+
+### Build
+
+| Item | Value |
+| --- | --- |
+| Bundle ID | `com.chrismcqueen.GuitarNoteAtlas` |
+| Version | 3.0.0 |
+| Type | Local Release build for the iOS Simulator (`xcodebuild`, arm64, `CODE_SIGNING_ALLOWED=NO`) after `expo prebuild --platform ios --clean`. No EAS. No device signing change. |
+| Commit | `631dc04` (batch branch `batch/gna-46-53`, PR #59), built in a separate worktree. The PR branch was not changed. |
+| Tools | Xcode 27.2, iOS 27.2 simulator runtime |
+| Test tool | The Maestro XCTest driver, run directly (one simulator at a time) and driven by a script. |
+
+### Simulators and results
+
+Result words: **Pass** = captured and looked right. **Fail** = a real problem (see findings). **Not verified** = see the notes.
+
+| Simulator | Orientation | Cold launch and splash | 7 positions, degrees off and on | Header, menu, options, key picker | Options each alone | Footer | Longest titles | Scale and key sample | Tutorial right and left (23 pages each) | Player screens | Warm, relaunch, saved state |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| iPhone 17e (small) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
+| iPhone 18 Pro Max (Dynamic Island) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
+| iPad (A16) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Not verified: the test tool did not select two titles, re-run pending | Pass | Pass | Pass | Pass |
+| iPhone Duo, cover display only | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
+
+Notes on the table:
+
+- Every step ran once per orientation. Position checks cover all 7 positions with Show Scale Degrees off and on, starting from the app default (on). Result shots were taken with menus closed. One shot per menu was taken with the menu open.
+- The scale and key sample covers Natural Minor in A, Major Pentatonic in G and Harmonic Minor in E.
+- Saved-state check: key D, Natural Minor, Show Scale Degrees off and Flip Upside Down on were all kept after force quit and relaunch on all four simulators.
+- Tutorial: 23 pages for the right-handed and 23 pages for the left-handed tutorial on every simulator.
+- Audio: playback quality was not tested. Screens captured: idle play icon, count-in digits after Play, playing (stop icon), the Audio Settings popover while playing and while idle, and back to idle. No sound was heard or judged.
+- Phones stay portrait. The app draws its own landscape view. Landscape left and right are the same picture on the three phones, as on the Android phones (F3). The iPad rotates for real, and both landscapes were captured and look right.
+- The simulator screenshots do not draw the notch or the Dynamic Island. The recorded launch videos do show the Dynamic Island. Overlap with it was judged from the layout and the videos only.
+
+### Findings
+
+| ID | Simulator | Finding | Evidence (not committed) |
+| --- | --- | --- | --- |
+| F7 | All four | Cold launch: about 2 s of plain black after the app opens, then a dark blue fade, then the blue "GUITAR NOTE ATLAS" splash, then the main screen. There was no white flash (no full-white frame in any launch video). The main screen was found by the test tool about 4.2 to 6.7 s after launch on the phones (one slow first run: 11.5 s on the iPad). The simulator runs on a busy fanless M1 and is not a speed measure for a real device. The black screen is real in these simulators and should be looked at on a device. | `cold-launch.mp4` and `cold-launch-sheet.png` in each device folder |
+| F1 | iPhones, iPad, Duo | **Not seen.** "KEY CENTER - C#/Db" and "KEY CENTER - F#/Gb" show in full on the 17e, the 18 Pro Max and the Duo cover display. The iPad shows "KEY: F#/Gb". | `030-key-next-C--Db.png`, `057-…` per device |
+| F2 | iPhones, Duo | **Not seen.** The title for "vii°. Super Locrian °7" shows as "SUPER LOCRIAN DIM7" on the 17e, the 18 Pro Max and the Duo. iPad: **Not verified.** The test tool did not select this scale on the iPad in the first run. See the follow-up in this section. | `057-longest-title-vii-.-Super-Locrian-7.png` per device |
+| F8 | iPhone Duo | The simulator showed only the cover display (466 x 678 pt) to the test tool. The inner display (2007 x 2853 px) could be captured as a still, but the app was not tested on it. **Folded and unfolded states and a mid-use fold could not be tested.** The simulator has no command to change the posture. The DeviceHub window controls need assistive access that the test machine does not have, and permissions were not changed. Toggling the display power with `simctl io screenConfig` did not fold the device. It blacked out both displays and killed touch until the simulator was rebooted. Do not use it. | `passive/` folder of the Duo session |
+
+### Known gaps
+
+- Not physical devices. Not verified: real touch, real speed, thermal behavior, Dynamic Island and notch overlap on hardware, haptics, real audio output, interruptions (calls, Siri, lock), low-power mode, VoiceOver, Dynamic Type sizes.
+- No iPhone Duo fold test (see F8). Only the cover display was driven.
+- No audio playback quality test, as agreed.
+- Only a small sample of scales and keys was checked.
+- Simulator screenshots, videos, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
+
 ## Duo inner-screen tablet adaptation — October 11, 2026
 
 - Disable iPhone full-screen compatibility sizing while keeping the iPad-specific full-screen setting and native landscape orientation. Observe the actual iOS app window as it resizes and use that live size to choose the shell; Duo remains a phone by idiom on both displays, and its main-screen metrics can be stale.
