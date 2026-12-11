@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Image, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Store } from "../../Store";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { withPressedOpacity } from "../utils/pressable";
 
@@ -166,7 +167,7 @@ const styles = StyleSheet.create({
   },
   exitText: {
     color: theme.colors.lightBlue,
-    fontFamily: "blackout",
+    fontFamily: font("blackout"),
     fontSize: 18,
     textTransform: "uppercase",
   },
@@ -177,13 +178,13 @@ const styles = StyleSheet.create({
   },
   backText: {
     color: theme.colors.lightBlue,
-    fontFamily: "blackout",
+    fontFamily: font("blackout"),
     fontSize: 18,
     textTransform: "uppercase",
   },
   page: {
     color: theme.colors.grey,
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
   },
   phoneImage: {
     height: "94%",

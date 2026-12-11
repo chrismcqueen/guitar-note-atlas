@@ -42,13 +42,13 @@ Install and reopen the current bundled Release build on the available targets be
 
 | Target | Device identity | App |
 | --- | --- | --- |
-| iPhone Duo, iOS 27.1 | `B3B3E73F-B9E6-4F83-8EED-690D968EA85A` | `dev.com.guitar-note-atlas` |
-| iPhone 16, iOS 18.4 | `6FC22721-D615-459C-A2E9-D28CCFDE4B0A` | `dev.com.guitar-note-atlas` |
-| iPhone SE (3rd generation), iOS 18.4 | `581D67C8-78BA-4ADF-B81B-A25C055DFC9B` | `dev.com.guitar-note-atlas` |
-| iPhone 12, iOS 18.4 | `4C76C9C5-F0F8-4C5E-93D1-746FAF56C321` | `dev.com.guitar-note-atlas` |
-| iPad Pro 11-inch (M4), iOS 18.4 | `497648CB-7BFE-4972-BDE7-29C43C849A7A` | `dev.com.guitar-note-atlas` |
-| iPad mini (A17 Pro), iPadOS 26.5 | `476417BC-4369-48A1-A485-81AABB807F01` | `dev.com.guitar-note-atlas` |
-| iPad (A16), iPadOS 26.5 | `958D60F1-509A-47E5-96B7-C4532B05686C` | `dev.com.guitar-note-atlas` |
+| iPhone Duo, iOS 27.1 | `B3B3E73F-B9E6-4F83-8EED-690D968EA85A` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPhone 16, iOS 18.4 | `6FC22721-D615-459C-A2E9-D28CCFDE4B0A` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPhone SE (3rd generation), iOS 18.4 | `581D67C8-78BA-4ADF-B81B-A25C055DFC9B` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPhone 12, iOS 18.4 | `4C76C9C5-F0F8-4C5E-93D1-746FAF56C321` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPad Pro 11-inch (M4), iOS 18.4 | `497648CB-7BFE-4972-BDE7-29C43C849A7A` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPad mini (A17 Pro), iPadOS 26.5 | `476417BC-4369-48A1-A485-81AABB807F01` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPad (A16), iPadOS 26.5 | `958D60F1-509A-47E5-96B7-C4532B05686C` | `com.chrismcqueen.GuitarNoteAtlas` |
 | Pixel 11 Pro XL layout approximation, API 37.1 | AVD `GNA_Pixel_11_Pro_XL` | `dev.com.guitarnoteatlas` |
 | Galaxy S26 layout approximation, stock Android API 37.1 | AVD `GNA_Galaxy_S26` | `dev.com.guitarnoteatlas` |
 | Pixel Tablet, API 37.1 | AVD `Pixel_Tablet` | `dev.com.guitarnoteatlas` |
@@ -520,3 +520,17 @@ Before release, listen on bundled iOS and Android builds and the Expo Audio fall
 ### Menu bottom breathing room — October 10, 2026
 
 - Add six points of bottom content padding after the final scale-menu section. Browser checks at the scroll limit confirm six-pixel content padding with the last row ending at y=261 above the y=267 footer boundary on a 667 × 320 phone, and y=815.18 above y=821 on a 1600 × 900 tablet (fractional row rasterization). Production web export and bundled Android/iOS simulator Release builds pass.
+
+## Standalone splash transition and startup stalls (#45) — December 10, 2026
+
+- Build types: local arm64 Android Release APKs (`assembleRelease`) on the physical Pixel 8, and iOS Release simulator builds (`-configuration Release -sdk iphonesimulator`) on the iPhone 17 simulator. No EAS, no Metro. Each platform was recorded at first launch after install (app data cleared, `adb install -r`; simulator reinstall), cold launch (force-stop, home, launch), and force quit while in the foreground followed by an immediate relaunch. Recording started before each launch. Every frame was checked for full-screen white frames and for the background colour sequence.
+- Before (`main`, 7e5f7bd): both native splashes drew the Expo template `assets/splash.png` (grey grid and circles) in the centre of the blue surface. It was about 30 px on the Pixel and about 100 pt on iOS, visible until the custom splash replaced it. On iOS, a full-screen white frame (1–2 frames, about 16–33 ms) appeared between the launch screen and the custom splash in 6 of 9 launches. Android had no white frame in 3 launches. The background stayed `#3E69AF` from the native surface through the custom splash.
+- Cause of the white frame: `SafeAreaProvider` rendered no children until native insets arrived. Its empty first frame let the native splash hide over the white root view.
+- Fix: `assets/splash.png` is now a fully transparent PNG. The plugin always generates and references a centred splash image, and Android 12+ would show the launcher icon if none were set. `SafeAreaProvider` now receives `initialWindowMetrics`, so the first frame paints the custom splash. `app.json` and the custom splash artwork are unchanged. A config test checks that the native splash colour matches the theme blue and that the image is fully transparent; the test fails on the old placeholder.
+- After: plain blue native surface with no centre image on both platforms. 0 white frames in 9 iOS launches and 5 Pixel launches. No layout jump of the splash art on the Pixel. In the iOS simulator, the system launch surface records as `#2F6AB5` and eases to `#3E6AAF` over about 0.25 s before the custom splash. This is unchanged by the fix and is a gradual shift, not a flash. Physical-device colour is unverified.
+- Startup stalls: throwaway Release builds on the Pixel (reverted, not committed) made fonts never load, the audio settings read never resolve, or the saved `globalState` read never resolve. In all three, the bare splash was still showing at 45 s, with no message and no Retry. The existing audio Retry only covers audio loading (15 s native and 4 s fallback deadlines, unchanged).
+- New: a font loading error now falls through to system fonts. If fonts, saved preferences or audio settings are still pending at 25 s, the splash shows "Startup is taking longer than expected." with a Continue button. Continue opens the app with default preferences when saved ones never arrived. While only audio is pending, its own timeouts and Retry still decide; no competing message is shown. Verified on the Pixel with a throwaway font and preference hang build: no message at 20 s, message and Continue by 28 s; Continue opened the practice screen with defaults (C major, welcome prompt). In that demo the fonts had actually loaded natively, so system-font rendering after a real font failure was not exercised. The Pixel was then reinstalled with the committed build.
+- All 184 tests and the production web export pass. `npm run doctor` reports only the existing Expo SDK patch-version mismatches.
+- Review follow-up: Continue now stops waiting only for fonts, saved preferences and audio settings. A stalled audio settings read is abandoned: audio loads with default settings, later changes are saved, and a late read no longer overwrites them. A late saved-preferences read no longer replaces the defaults that Continue applied. The splash stays up while audio is still loading, and its own Retry still appears if audio fails. A font stall now shows Continue even when audio has also failed. Covered by unit tests on the startup status rule (185 tests pass); not re-verified on a device.
+- Not verified: a physical iPhone or iPad (simulator only), iPad and other Android devices, warm resume, screen-reader announcement of the stall message, and Dynamic Type at large sizes.
+- Later change: native builds now embed the six fonts with the `expo-font` config plugin (iOS styles use PostScript names via `src/utils/font.js`), so the startup font wait and font stall apply only on web (`src/utils/useAppFonts.web.js`).

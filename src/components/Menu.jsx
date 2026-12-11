@@ -4,6 +4,7 @@ import { StyleSheet, Text, View, Pressable, Animated, Easing, Platform } from "r
 import { data } from "../../data";
 import { OverlayStore, Store } from "../../Store";
 import { storeGlobalState } from "../utils/functions";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { pressedOpacity } from "../utils/pressable";
 import { getPracticeHeaderLayout, PHONE_FOOTER_HEIGHT, TABLET_FOOTER_HEIGHT } from "../utils/practiceLayout.mjs";
@@ -310,7 +311,7 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   menuHeader: {
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     includeFontPadding: false,
     letterSpacing: 0,
     textAlign: "center",
@@ -324,7 +325,7 @@ const styles = StyleSheet.create({
   },
   menuItem: {
     color: theme.colors.white,
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     includeFontPadding: false,
     letterSpacing: 1,
     textAlign: "center",

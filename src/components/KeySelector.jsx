@@ -3,6 +3,7 @@ import { StyleSheet, View, Text, Pressable } from "react-native";
 import { Store } from "../../Store";
 import { storeGlobalState } from "../utils/functions";
 
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { data } from "../../data";
 import { withPressedOpacity } from "../utils/pressable";
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
     borderRightColor: theme.colors.blue,
   },
   title: {
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     fontSize: 31,
     letterSpacing: 7,
     textAlign: "center",
@@ -129,11 +130,11 @@ const styles = StyleSheet.create({
   compactTitle: {
     flex: 1,
     color: theme.colors.black,
-    fontFamily: "basicManual",
+    fontFamily: font("basicManual"),
     fontSize: 28,
     marginLeft: 12,
   },
   compactAccidental: {
-    fontFamily: "opusChords",
+    fontFamily: font("opusChords"),
   },
 });

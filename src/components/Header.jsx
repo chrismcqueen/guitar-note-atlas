@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { Platform, Text, View, StyleSheet, Pressable } from "react-native";
 
 import { OverlayStore, Store } from "../../Store";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { withPressedOpacity } from "../utils/pressable";
 import { getNavigationSideInset, getPhoneNavigationLayout, PHONE_HEADER_HEIGHT, TABLET_HEADER_HEIGHT } from "../utils/practiceLayout.mjs";
@@ -153,7 +154,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     position: "absolute",
-    fontFamily: "blackout",
+    fontFamily: font("blackout"),
     color: theme.colors.white,
     textAlign: "center",
     fontSize: 58,
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
     top: -18,
   },
   menu: {
-    fontFamily: "blackout",
+    fontFamily: font("blackout"),
     color: theme.colors.white,
     fontSize: 20,
     includeFontPadding: false,
