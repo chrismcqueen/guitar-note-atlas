@@ -42,13 +42,13 @@ Install and reopen the current bundled Release build on the available targets be
 
 | Target | Device identity | App |
 | --- | --- | --- |
-| iPhone Duo, iOS 27.1 | `B3B3E73F-B9E6-4F83-8EED-690D968EA85A` | `dev.com.guitar-note-atlas` |
-| iPhone 16, iOS 18.4 | `6FC22721-D615-459C-A2E9-D28CCFDE4B0A` | `dev.com.guitar-note-atlas` |
-| iPhone SE (3rd generation), iOS 18.4 | `581D67C8-78BA-4ADF-B81B-A25C055DFC9B` | `dev.com.guitar-note-atlas` |
-| iPhone 12, iOS 18.4 | `4C76C9C5-F0F8-4C5E-93D1-746FAF56C321` | `dev.com.guitar-note-atlas` |
-| iPad Pro 11-inch (M4), iOS 18.4 | `497648CB-7BFE-4972-BDE7-29C43C849A7A` | `dev.com.guitar-note-atlas` |
-| iPad mini (A17 Pro), iPadOS 26.5 | `476417BC-4369-48A1-A485-81AABB807F01` | `dev.com.guitar-note-atlas` |
-| iPad (A16), iPadOS 26.5 | `958D60F1-509A-47E5-96B7-C4532B05686C` | `dev.com.guitar-note-atlas` |
+| iPhone Duo, iOS 27.1 | `B3B3E73F-B9E6-4F83-8EED-690D968EA85A` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPhone 16, iOS 18.4 | `6FC22721-D615-459C-A2E9-D28CCFDE4B0A` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPhone SE (3rd generation), iOS 18.4 | `581D67C8-78BA-4ADF-B81B-A25C055DFC9B` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPhone 12, iOS 18.4 | `4C76C9C5-F0F8-4C5E-93D1-746FAF56C321` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPad Pro 11-inch (M4), iOS 18.4 | `497648CB-7BFE-4972-BDE7-29C43C849A7A` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPad mini (A17 Pro), iPadOS 26.5 | `476417BC-4369-48A1-A485-81AABB807F01` | `com.chrismcqueen.GuitarNoteAtlas` |
+| iPad (A16), iPadOS 26.5 | `958D60F1-509A-47E5-96B7-C4532B05686C` | `com.chrismcqueen.GuitarNoteAtlas` |
 | Pixel 11 Pro XL layout approximation, API 37.1 | AVD `GNA_Pixel_11_Pro_XL` | `dev.com.guitarnoteatlas` |
 | Galaxy S26 layout approximation, stock Android API 37.1 | AVD `GNA_Galaxy_S26` | `dev.com.guitarnoteatlas` |
 | Pixel Tablet, API 37.1 | AVD `Pixel_Tablet` | `dev.com.guitarnoteatlas` |

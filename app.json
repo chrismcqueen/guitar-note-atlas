@@ -14,7 +14,7 @@
     "ios": {
       "supportsTablet": true,
       "requireFullScreen": false,
-      "bundleIdentifier": "dev.com.guitar-note-atlas",
+      "bundleIdentifier": "com.chrismcqueen.GuitarNoteAtlas",
       "buildNumber": "1.0.0",
       "infoPlist": {
         "CFBundleDisplayName": "Guitar Atlas",
