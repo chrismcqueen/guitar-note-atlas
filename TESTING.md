@@ -1,5 +1,79 @@
 # Device testing
 
+## Android real-device pass for #12 — December 11, 2026
+
+Phase 1 of the #12 regression pass. Android only, on the three lab devices. iOS is still pending.
+
+### Build
+
+| Item | Value |
+| --- | --- |
+| Package | `dev.com.guitarnoteatlas` (from `app.json`; the iOS bundle ID is separate) |
+| Version | 3.0.0, versionCode 300 |
+| Type | Local release APK, `arm64-v8a`, debug-keystore signing, built with `expo prebuild --clean` and `gradlew :app:assembleRelease`. No EAS. |
+| Commit | `631dc04` (batch branch `batch/gna-46-53`, PR #59) |
+| Installed over | the old dev build (same package). No app was uninstalled. |
+
+### Automated checks
+
+| Check | Result |
+| --- | --- |
+| `npm test` | Pass. 190 of 190 tests. |
+| `npx expo export --platform web` | Pass. |
+| `npx expo export --platform android` | Pass. |
+| `npm run doctor` | 20 of 21 checks pass. One failure: 5 Expo packages are older than the SDK expects (`expo`, `expo-asset`, `expo-linking`, `expo-screen-orientation`, `expo-splash-screen`). This is not caused by this pass. |
+
+### Devices and results
+
+Result words: **Pass** = captured and looked right. **Fail** = a real problem (see findings). **Not checked** = not verified.
+
+| Device | OS | Build | Orientation | Cold launch and splash | 7 positions, degrees off and on | Header, menu, options, key picker | Options each alone | Footer | Longest titles | Scale and key sample | Tutorial right and left (23 pages each) | Audio player screens | Warm, relaunch, saved state |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pixel 8 | Android 17 | 3.0.0 (300), release, `631dc04` | Landscape left | Pass | Pass | Pass | Pass | Pass | Fail, F1 and F2 | Pass | Pass | Pass, see F6 | Pass |
+| Pixel 8 | Android 17 | same | Landscape right | Pass | Pass | Pass | Pass | Pass | Fail, F1 and F2 | Pass | Pass | Pass, see F6 | Pass |
+| Pixel 4a | Android 13 | same | Landscape left | Pass | Pass | Pass | Pass | Pass | Fail, F2 | Pass | Pass | Pass, see F6 | Pass |
+| Pixel 4a | Android 13 | same | Landscape right | Pass | Pass | Pass | Pass | Pass | Fail, F2 | Pass | Pass | Pass, see F6 | Pass |
+| Galaxy Tab A11 (SM-X230) | Android 16 | same | Landscape left | Pass, see F4 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass, see F6 | Pass |
+| Galaxy Tab A11 (SM-X230) | Android 16 | same | Landscape right | Pass, see F4 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass, see F6 | Pass |
+
+Notes on the table:
+
+- The Pixel 8 "Longest titles" row also fails for F1 (key name cut off while those titles are shown).
+- Position checks cover all 7 positions twice per orientation: once with Show Scale Degrees off (no numbers on the notes) and once with it on (numbers on the notes). The toggle works on all three devices.
+- The scale and key sample covers Natural Minor in A, Major Pentatonic in G and Harmonic Minor in E. Only a small sample was taken on purpose.
+- Saved-state check: key D, Natural Minor, Show Scale Degrees off and Flip Upside Down on were all kept after force quit and relaunch on all three devices.
+- Cold launch, first frame (`am start -W` TotalTime, three runs): Pixel 8 about 240 to 276 ms; Pixel 4a about 500 to 565 ms; Tab A11 about 350 to 390 ms. The 4a is about twice as slow as the Pixel 8. Time until the main screen was found by the test tool was about 2.8 to 3.0 s on the Pixel 8, 3.9 to 4.1 s on the 4a and 3.5 to 3.6 s on the tablet. That tool time includes the polling cost and is a rough guide only. Force quit and relaunch: Pixel 8 253 to 268 ms, 4a 488 to 492 ms, tablet 353 to 360 ms. Warm launch: 47 to 92 ms on all three.
+- Splash check: the recorded cold-launch videos had no full-white frame on any device.
+- Audio: playback quality was not tested, as agreed. Screens captured: idle play icon, count-in digits after Play, playing (stop icon), the Audio Settings popover (open while playing and while idle), and back to idle. The test tool could not read the playing state from the accessibility tree while the UI was animating, so "loading" versus "count-in" was judged from screenshots only. A separate "loading" screen was not seen.
+
+### Findings
+
+| ID | Device | Finding | Evidence (not committed) |
+| --- | --- | --- | --- |
+| F1 | Pixel 8, both orientations | "KEY CENTER - C#/Db" and the other long key names are cut off. The title shows "KEY CENTER - C#/" and the flat name is missing. The Pixel 4a shows the full text, but with little room before the arrows. Cause not investigated. Long titles such as "F#/Gb" and "D#/Eb" are affected the same way. | `finding-pixel8-key-center-clipped.png` |
+| F2 | Pixel 8 and Pixel 4a, both orientations | The scale title in the header is blank for the scale "vii°. Super Locrian °7". The scale itself is selected and the fretboard changes. The tablet shows "SUPER LOCRIAN DIM7" for the same scale. | `finding-phones-blank-scale-title-super-locrian-pixel8.png`, `...-pixel4a.png` |
+| F3 | Pixel 8 and Pixel 4a | Phones are locked to portrait and the app draws its own landscape view. Android reports ROTATION_0 for both "landscape left" and "landscape right", and the left and right screenshots are the same. A landscape-left versus landscape-right difference cannot be shown on these phones. | `orientation-check` lines in each device's `notes.txt` |
+| F4 | Galaxy Tab A11 | Samsung desktop windowing: after every force stop and cold launch the app opens in a freeform window (with a title bar, status bar and bottom taskbar). The status bar stays visible in that window, and the window does not behave like the full-screen landscape app until it is made full screen. A person had to make it full screen by hand before the main run; after that, each cold launch reopened it in a window again. The test tool tapped the window's full-screen button after each launch. Launch screenshots (`cold-launch-*`, `samsung-windowed-before-fullscreen`) show the windowed state. Main captures were taken in full screen. In landscape right the full-screen button did not always take effect, and a retry was needed after an accidental tutorial open. | `finding-samsung-windowed-on-launch.png` |
+| F5 | Galaxy Tab A11 | The menu titles on the tablet use different text than the phones for the same scales (for example "vii°. Super Locrian" with no "°7", and "FULLY DIMINISHED 7 ARP" versus "FULLY-DIM 7 ARP"). This is probably intended; noted only for the test scripts. | `notes.txt` |
+| F6 | all three | The play and stop screens could not be confirmed by the test tool. Judge by screenshots. No sound was tested. | `audio-*` screenshots |
+
+Checked and fine:
+
+- No overlap with the camera hole on the Pixel 8 or Pixel 4a. The cutout inset is 132 px (Pixel 8) and 136 px (Pixel 4a) on the top edge of the portrait screen. The app content starts well past it. Screenshots do not draw the camera hole, so this was judged from the layout and the inset values.
+- No other clipped or overlapping text was seen in the screenshots that were reviewed by eye (a large sample of each device, not every shot) apart from F1 and F2.
+- The menu staying open after a scale or key is chosen is intended. The result shots were taken after the menu was closed. One shot with the menu open is kept for each.
+- Orientation note for the tablet: left and right are real rotations (ROTATION_90 and ROTATION_270) and both rendered correctly once full screen.
+
+### Known gaps
+
+- iOS simulators and iPads: still pending (Phase 2).
+- No Android emulators, by decision.
+- No foldable coverage.
+- No Android phone without a cutout until the Galaxy A15 arrives.
+- No real iPhone or iPad hardware.
+- Not verified: audio sound and playback quality; every option combination; every scale and key (only a small sample); behavior on other Android versions; a loading state of the audio player; battery, memory and long-run speed; a screen reader or large font size on the phones. The tablet had system font scale 1.15; the phones had 1.0.
+- Real-device screenshots, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
+
 ## Duo inner-screen tablet adaptation — October 11, 2026
 
 - Disable iPhone full-screen compatibility sizing while keeping the iPad-specific full-screen setting and native landscape orientation. Observe the actual iOS app window as it resizes and use that live size to choose the shell; Duo remains a phone by idiom on both displays, and its main-screen metrics can be stale.
