@@ -40,7 +40,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "dev.com.guitarnoteatlas"
+      "package": "dev.com.guitarnoteatlas",
+      "versionCode": 300
     },
     "web": {
       "favicon": "./assets/favicon.png"
