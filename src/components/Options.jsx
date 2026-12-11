@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, Animated, Platform, Pressable, ScrollView } fro
 import * as Linking from "expo-linking";
 
 import { OverlayStore, Store } from "../../Store";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { storeGlobalState } from "../utils/functions";
 import { pressedOpacity } from "../utils/pressable";
@@ -260,7 +261,7 @@ const styles = StyleSheet.create({
   },
   item: {
     color: theme.colors.white,
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     flex: 1,
   },
   itemRow: {
@@ -277,7 +278,7 @@ const styles = StyleSheet.create({
   secondary: {
     color: theme.colors.white,
     flexShrink: 1,
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     fontSize: 14,
     marginLeft: 8,
     maxWidth: "50%",
@@ -285,7 +286,7 @@ const styles = StyleSheet.create({
   },
   checkmark: {
     color: theme.colors.white,
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     fontSize: 20,
     textAlign: "center",
     width: 24,

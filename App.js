@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useFonts } from "expo-font";
 import { useKeepAwake } from "expo-keep-awake";
 import { Animated, Easing, Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context";
@@ -18,6 +17,7 @@ import { storeGlobalState } from "./src/utils/functions";
 import { getOptionsDrawerWidth } from "./src/utils/screenBounds.mjs";
 import { getStartupStatus, STARTUP_WATCHDOG_MS } from "./src/utils/startupWatchdog.mjs";
 import { theme } from "./src/utils/theme";
+import { useAppFonts } from "./src/utils/useAppFonts";
 import {
   getWelcomeMessage,
   WELCOME_ACCEPT_LABEL,
@@ -28,14 +28,7 @@ import {
 export default function App() {
   useKeepAwake();
 
-  let [fontsLoaded, fontError] = useFonts({
-    blackout: require("./src/utils/fonts/Blackout-Midnight.ttf"),
-    basicManual: require("./src/utils/fonts/SVBasicManual-Bold.ttf"),
-    jrHand: require("./src/utils/fonts/jr-hand.ttf"),
-    opus: require("./src/utils/fonts/OpusTextStd.otf"),
-    opusChords: require("./src/utils/fonts/OpusChordsSansStd.otf"),
-    proletarsk: require("./src/utils/fonts/Proletarsk.ttf"),
-  });
+  const fontsReady = useAppFonts();
 
   return (
     // Initial metrics let the first frame paint the custom splash. Without
@@ -45,7 +38,7 @@ export default function App() {
       <StatusBar hidden />
       <RotatedViewport>
         <StoreProvider>
-          <AudioPlaybackProvider><AppStartup fontsReady={fontsLoaded || !!fontError} /></AudioPlaybackProvider>
+          <AudioPlaybackProvider><AppStartup fontsReady={fontsReady} /></AudioPlaybackProvider>
         </StoreProvider>
       </RotatedViewport>
     </SafeAreaProvider>

@@ -9,6 +9,7 @@ import { Footer } from "./Footer";
 import { PositionStore, PositionVisibilityStore, Store } from "../../Store";
 import { AUDIO_CONTROL_GROUP_WIDTH } from "./AudioControls";
 import { getMenuVisualCenterX } from "./Header";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { getPosition } from "../utils/positions.mjs";
 import { getPhonePracticeBodyHeight, getPracticeHeaderLayout, getTabletPracticeLayout, PRACTICE_NECK_GAP, TABLET_BODY_GAP } from "../utils/practiceLayout.mjs";
@@ -96,7 +97,7 @@ export const styles = StyleSheet.create({
   tabletPositionTitle: {
     alignSelf: "center",
     color: theme.colors.black,
-    fontFamily: "proletarsk",
+    fontFamily: font("proletarsk"),
     fontSize: 40,
     includeFontPadding: false,
     letterSpacing: 6,

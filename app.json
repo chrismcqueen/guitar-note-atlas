@@ -48,7 +48,79 @@
       "expo-screen-orientation",
       "./plugins/withAndroidImmersiveMode",
       "./plugins/withIOSSceneLifecycle",
-      "expo-font",
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./src/utils/fonts/Blackout-Midnight.ttf",
+              "./src/utils/fonts/SVBasicManual-Bold.ttf",
+              "./src/utils/fonts/jr-hand.ttf",
+              "./src/utils/fonts/OpusTextStd.otf",
+              "./src/utils/fonts/OpusChordsSansStd.otf",
+              "./src/utils/fonts/Proletarsk.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "blackout",
+                "fontDefinitions": [
+                  {
+                    "path": "./src/utils/fonts/Blackout-Midnight.ttf",
+                    "weight": 400
+                  }
+                ]
+              },
+              {
+                "fontFamily": "basicManual",
+                "fontDefinitions": [
+                  {
+                    "path": "./src/utils/fonts/SVBasicManual-Bold.ttf",
+                    "weight": 400
+                  }
+                ]
+              },
+              {
+                "fontFamily": "jrHand",
+                "fontDefinitions": [
+                  {
+                    "path": "./src/utils/fonts/jr-hand.ttf",
+                    "weight": 400
+                  }
+                ]
+              },
+              {
+                "fontFamily": "opus",
+                "fontDefinitions": [
+                  {
+                    "path": "./src/utils/fonts/OpusTextStd.otf",
+                    "weight": 400
+                  }
+                ]
+              },
+              {
+                "fontFamily": "opusChords",
+                "fontDefinitions": [
+                  {
+                    "path": "./src/utils/fonts/OpusChordsSansStd.otf",
+                    "weight": 400
+                  }
+                ]
+              },
+              {
+                "fontFamily": "proletarsk",
+                "fontDefinitions": [
+                  {
+                    "path": "./src/utils/fonts/Proletarsk.ttf",
+                    "weight": 400
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
       [
         "expo-navigation-bar",
         {
