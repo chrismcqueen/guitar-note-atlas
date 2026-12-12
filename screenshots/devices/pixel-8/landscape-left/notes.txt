@@ -1,0 +1,21 @@
+11:05:53 | orientation-check | orientation=landscape-left accel=0 user_rotation=1 display mCurrentRotation=ROTATION_0 | task: * Task{38a848c #91 type=standard A=10328:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}       * Task{38a848c #91 type=standard A=10328:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+11:06:18 | cold-launch-splash | cold launch TotalTime (first frame, ms) x3: [261, 263, 240]; main UI found by dump within s: ['2.8', '2.8', '2.9']
+11:07:52 | positions-1-to-7 | positions (degrees-off) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+11:08:41 | positions-1-to-7 | positions (degrees-on) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+11:13:17 | footer-clear-undo-all-enharmonic | footer labels after Clear: ['Undo', 'Undo', 'All', 'All']
+11:16:34 | longest-scale-titles | title shown for 'vii°. Super Locrian °7': None ; key label 'KEY CENTER - F#/Gb'
+11:16:49 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY CENTER - F#/Gb'
+11:18:12 | longest-scale-titles | title shown for 'Fully-Diminished 7': 'FULLY-DIM 7 ARP' ; key label 'KEY CENTER - F#/Gb'
+11:19:39 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIM' ; key label 'KEY CENTER - F#/Gb'
+11:19:54 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MIN' ; key label 'KEY CENTER - F#/Gb'
+11:20:09 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIM' ; key label 'KEY CENTER - F#/Gb'
+11:24:32 | scale-key-sample | WARN scale 'Blues' not found in menu
+11:24:51 | scale-key-sample | STEP ERROR scale-key-sample: could not reach key C
+11:27:09 | tutorial-right-handed | tutorial right pages: 23
+11:29:30 | tutorial-left-handed | tutorial left pages: 23
+11:30:41 | audio-player-states | audio state after Play: None
+11:30:52 | audio-player-states | after Stop tap, button label: ['Play audio', 'Expand audio settings']
+11:30:59 | audio-player-states | NOTE accessibility dumps did not report 'Stop audio' while playing (dumps fail while the UI animates); check the playing screenshots
+11:31:13 | warm-launch-force-quit-relaunch | warm launch (from home, process alive) TotalTime ms: 47, main UI found within 2.5s
+11:31:21 | warm-launch-force-quit-relaunch | force quit + relaunch TotalTime ms: 253, main UI found within 2.9s
+11:32:33 | persistence-after-relaunch | persistence before=('KEY CENTER - D', 'NATURAL MINOR') after=('KEY CENTER - D', 'NATURAL MINOR') scaleDegrees=False upsideDown=True -> PASS

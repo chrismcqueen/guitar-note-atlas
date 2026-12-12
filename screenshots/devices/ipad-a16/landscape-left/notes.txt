@@ -1,0 +1,40 @@
+14:17:49 | orientation-check | requested orientation=landscape-left device=iPad (A16) deviceInfo points=1180x820 pixels=2360x1640 window(hierarchy)=1180x820 scale=2.0
+14:17:51 | orientation-check | screenshot pixels: 2360x1640 (landscape framebuffer)
+14:17:51 | orientation-check | app axes (down,right)=((0, 1), (1, 0)) rotated-shell=False
+14:18:32 | cold-launch-splash | cold launch simctl-launch call (ms) x3: [357, 1722, 615]; main UI found by hierarchy within s: ['11.5', '7.7', '7.4']
+14:18:58 | reset | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:19:11 | positions-1-to-7 | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:19:49 | positions-1-to-7 | positions (degrees-off) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+14:20:23 | positions-1-to-7 | positions (degrees-on) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+14:20:38 | header-menu-options-key | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:21:17 | options-each-alone | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:23:42 | footer-clear-undo-all-enharmonic | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:23:52 | footer-clear-undo-all-enharmonic | footer labels after Clear: ['Undo', 'All']
+14:24:29 | longest-scale-titles | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:24:50 | longest-scale-titles | title shown for ['vii°. Super Locrian °7', 'vii°. Super Locrian']: 'MAJOR SCALE' ; key label 'KEY: F#/Gb'
+14:25:01 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'MAJOR SCALE' ; key label 'KEY: F#/Gb'
+14:25:08 | longest-scale-titles | title shown for ['Fully-Diminished 7', 'Fully-Diminished 7 Arp']: 'FULLY DIMINISHED 7 ARP' ; key label 'KEY: F#/Gb'
+14:25:15 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIMINISHED' ; key label 'KEY: F#/Gb'
+14:25:22 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MINOR' ; key label 'KEY: F#/Gb'
+14:25:29 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIMINISHED' ; key label 'KEY: F#/Gb'
+14:25:54 | scale-key-sample | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:26:35 | tutorial-right-handed | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:27:56 | tutorial-right-handed | tutorial right pages: 23
+14:28:12 | tutorial-left-handed | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:29:32 | tutorial-left-handed | tutorial left pages: 23
+14:29:54 | audio-player-states | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:30:11 | audio-player-states | audio labels seen after Play: ['Stop audio']
+14:30:22 | audio-player-states | after Stop tap, audio labels: ['Play audio', 'Expand audio settings']
+14:30:32 | warm-launch-force-quit-relaunch | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:30:36 | warm-launch-force-quit-relaunch | warm launch (from home, process alive) simctl launch ms: 316, main UI found within 1.5s
+14:30:42 | warm-launch-force-quit-relaunch | force quit + relaunch simctl launch ms: 222, main UI found within 4.9s
+14:30:46 | persistence-after-relaunch | menu band along app-down axis: (68, 731) (down=(0, 1))
+14:31:30 | persistence-after-relaunch | persistence before=('KEY: D', 'NATURAL MINOR') after=('KEY: D', 'NATURAL MINOR') scaleDegrees=False upsideDown=True -> PASS
+19:32:19 | longest-scale-titles | STEP ERROR longest-scale-titles: screenshot failed
+19:36:49 | longest-scale-titles | menu band along app-down axis: (68, 731) (down=(0, 1))
+19:37:31 | longest-scale-titles | title shown for 'vii°. Super Locrian °7': 'SUPER LOCRIAN DIM7' ; key label 'KEY: F#/Gb'
+19:37:49 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY: F#/Gb'
+19:37:58 | longest-scale-titles | title shown for 'Fully-Diminished 7': 'FULLY DIMINISHED 7 ARP' ; key label 'KEY: F#/Gb'
+19:38:06 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIMINISHED' ; key label 'KEY: F#/Gb'
+19:38:15 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MINOR' ; key label 'KEY: F#/Gb'
+19:38:23 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIMINISHED' ; key label 'KEY: F#/Gb'

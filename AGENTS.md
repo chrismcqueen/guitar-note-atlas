@@ -21,7 +21,8 @@
 - `scripts/` contains data extraction and audio generation utilities.
 - `tests/` contains 25 `*.test.mjs` files using `node:test`.
 - `docs/` contains testing notes, evidence, and implementation references.
-- `TESTING.md` contains automated checks, a device log, a manual matrix, and regression checks.
+- For test evidence and testing guidance, see `screenshots/README.md` and `screenshots/TESTING.md`.
+- `screenshots/TESTING.md` contains automated checks, a device log, a manual matrix, and regression checks.
 - `REQUIREMENTS.md` records product behavior and acceptance checks.
 - `LEGACY_REFERENCE.md` documents parity references.
 - Native `ios/` and `android/` folders are not tracked in Git.
@@ -74,7 +75,7 @@
 - Use end-to-end coverage for critical user flows.
 - Run the relevant repository checks before opening a pull request.
 - The standard automated checks are `npm test`, `npm run doctor`, and `npm run export:web`.
-- Consult `TESTING.md` for UI, orientation, safe-area, navigation, and audio changes.
+- Consult `screenshots/TESTING.md` for UI, orientation, safe-area, navigation, and audio changes.
 - Test changed audio playback on device simulators and listen for correct behavior.
 - Test changed orientation and layout behavior on device simulators.
 - For UI work, use local development builds in the iOS Simulator and Android emulator.
@@ -84,6 +85,8 @@
 - Never use prebuild to overwrite committed native folders.
 - For web UI, use Playwright at mobile, tablet, and desktop widths.
 - Record exactly what was verified and what was not.
+
+For test evidence and testing guidance, see `screenshots/README.md` and `screenshots/TESTING.md`.
 
 ## Safety
 
