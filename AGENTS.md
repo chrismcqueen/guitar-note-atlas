@@ -21,6 +21,7 @@
 - `scripts/` contains data extraction and audio generation utilities.
 - `tests/` contains 25 `*.test.mjs` files using `node:test`.
 - `docs/` contains testing notes, evidence, and implementation references.
+- `screenshots/` contains test evidence images and launch videos, one folder per device. See "Test evidence (screenshots/)".
 - `TESTING.md` contains automated checks, a device log, a manual matrix, and regression checks.
 - `REQUIREMENTS.md` records product behavior and acceptance checks.
 - `LEGACY_REFERENCE.md` documents parity references.
@@ -84,6 +85,54 @@
 - Never use prebuild to overwrite committed native folders.
 - For web UI, use Playwright at mobile, tablet, and desktop widths.
 - Record exactly what was verified and what was not.
+
+## Test evidence (screenshots/)
+
+### Folder rule
+
+- Test evidence lives in `screenshots/`. Use one folder per device.
+- Name each folder by device only, for example `pixel-8` or `iphone-17e`. Use `-emulator` for Android emulators.
+- Do not put a ticket number, date, OS, or serial number in a folder name.
+- Inside a device folder, keep one subfolder per orientation or state, such as `landscape-left`, `landscape-right`, `folded`, or `fold-cycle`.
+- Keep each device's contact sheet (PNG and HTML), finding shots, and launch videos in its folder.
+- Record the OS, runtime, and Xcode version in the table below. Keep them out of folder names.
+
+### Device metadata
+
+| Folder | Device type | OS or runtime | Xcode | Last pass |
+| --- | --- | --- | --- | --- |
+| `pixel-8` | Physical | Android 17 | n/a | 2026-12-11 |
+| `pixel-4a` | Physical | Android 13 | n/a | 2026-12-11 |
+| `galaxy-tab-a11` | Physical | Android 16 | n/a | 2026-12-11 |
+| `pixel-2-emulator` | Emulator | Android 16 (API 36) | n/a | 2026-12-11 |
+| `pixel-tablet-emulator` | Emulator | Android 16 (API 36) | n/a | 2026-12-11 |
+| `pixel-fold-emulator` (`folded`, `unfolded`, `fold-cycle`) | Emulator | Android 16 (API 36) | n/a | 2026-12-11 |
+| `iphone-17e` | Simulator | iOS 27.2 | 27.2 | 2026-12-11 |
+| `iphone-18-pro-max` | Simulator | iOS 27.2 | 27.2 | 2026-12-11 |
+| `ipad-a16` | Simulator | iOS 27.2 | 27.2 | 2026-12-11 |
+| `iphone-duo` | Simulator | iOS 27.2 | 27.2 | 2026-12-11 |
+
+### Add a new device
+
+1. Create `screenshots/<device>/` with the device-only name.
+2. Add one row for it to the table above. Give its type, OS or runtime, Xcode version (iOS only), and pass date.
+3. Add orientation or state subfolders, the contact sheet, and the launch video.
+
+### Replace a baseline
+
+- Treat each device folder as the current baseline. It holds one generation of screenshots.
+- When a new pass proves a device looks right, delete that folder's old screenshots. Add the new ones with the same file names.
+- Update the OS and pass date in the table.
+- Git history keeps the old baselines. To compare, run `git log -- screenshots/<device>` and `git diff <old> <new> -- screenshots/<device>`.
+- Do not keep older generations in the folder. Do not add `-old`, `-v2`, or dated copies.
+
+### Findings and size
+
+- Write bug findings in `TESTING.md` with a date and the OS version for each device. Link to the image paths in `screenshots/`.
+- Before you commit, remove serial numbers, emails, tokens, and account names from images and text files.
+- Keep each file under 50 MB. Leave out raw logs and runner output.
+- Images in `screenshots/` are not bundled into the app. Expo bundles only imported assets.
+- `.easignore` excludes `screenshots/` from EAS uploads. Keep that entry when you edit `.easignore`.
 
 ## Safety
 
