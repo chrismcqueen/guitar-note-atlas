@@ -1,0 +1,10 @@
+15:06:02 | duo-passive | iPhone Duo simulator: two displays: inner 2007x2853 px (id 9B3E672A-B87D-4029-961A-F69740AE61BF), cover 1398x2034 px (id 5974418F-05BB-461F-BA4A-DC2990FDFE9F). Runner deviceInfo: 678x466 pt.
+15:06:04 | duo-passive | requested landscapeLeft -> deviceInfo 678x466 pt
+15:06:09 | duo-passive | requested landscapeRight -> deviceInfo 678x466 pt
+15:06:20 | duo-passive | cold launch 1: simctl launch 216 ms; com.chrismcqueen.GuitarNoteAtlas: 37394
+15:06:27 | duo-passive | cold launch 2: simctl launch 205 ms; com.chrismcqueen.GuitarNoteAtlas: 37420
+15:06:34 | duo-passive | cold launch 3: simctl launch 222 ms; com.chrismcqueen.GuitarNoteAtlas: 37452
+15:06:47 | duo-passive | accessibility labels on main screen (first 30): ['Guitar Atlas', 'Full fretboard overview', 'Clear', '1', 'b2', '2', '#2 or b3', '3', '4', '#4 or b5', '5', '#5 or b6', '6', 'b7', '7', 'Previous key', 'KEY CENTER - C', 'KEY CENTER - C', 'Next key', 'All', 'Play audio', 'Expand audio settings', 'Menu', 'MAJOR SCALE', 'MAJOR SCALE', 'Options', '3:06\u202fPM', 'wifi.statusbar.combined']
+15:06:47 | duo-passive | title 'MAJOR SCALE', key 'KEY CENTER - C'
+15:06:53 | duo-passive | force quit + relaunch ok; foreground=True
+15:06:56 | duo-passive | tap on Menu at (447, 84) -> menu opened: True (False means taps do not reach the cover display)
