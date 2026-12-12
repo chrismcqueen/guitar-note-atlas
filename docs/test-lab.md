@@ -1,6 +1,6 @@
 # Native test lab
 
-Configured October 10, 2026. Device identities and the refresh matrix are in [TESTING.md](../TESTING.md). Use bundled Release builds for manual checks, especially audio; Metro is not required. These devices expand screen-size coverage, not a claim that the complete regression checklist has passed on every target.
+Configured October 10, 2026. Device identities and the refresh matrix are in [TESTING.md](../screenshots/TESTING.md). Use bundled Release builds for manual checks, especially audio; Metro is not required. These devices expand screen-size coverage, not a claim that the complete regression checklist has passed on every target.
 
 ## Apple
 
