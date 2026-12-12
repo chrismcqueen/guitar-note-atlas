@@ -62,3 +62,10 @@ They are `pixel-8/finding-pixel8-key-center-clipped.png`, `pixel-8/finding-phone
 1. Open a device folder.
 2. Start with the contact sheet PNG for the orientation you want.
 3. Then open single screenshots by step number. The number at the start of the file name is the step.
+
+## Removed duplicates
+
+Some duplicate frames and some black frames were removed on 2026-12-11.
+A duplicate is a frame that is identical to the frame before it in the same sequence.
+The step numbers of removed frames are missing. These numbering gaps are on purpose.
+The contact sheets show the frames that remain.
