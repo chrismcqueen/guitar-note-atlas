@@ -2,7 +2,7 @@
 
 ## Android real-device pass for #12 — December 11, 2026
 
-Phase 1 of the #12 regression pass. Android only, on the three lab devices. iOS is still pending.
+Phase 1 of the #12 regression pass. Android only, on the three lab devices. iOS simulators and Android emulators are in the next sections (not physical devices).
 
 ### Build
 
@@ -66,8 +66,8 @@ Checked and fine:
 
 ### Known gaps
 
-- iOS simulators and iPads: still pending (Phase 2).
-- No Android emulators, by decision.
+- iOS simulators and Android emulators: see the next sections. No real iPhone or iPad.
+- No Android emulators in this section, by decision. They were added later and are labeled in their own section.
 - No foldable coverage.
 - No Android phone without a cutout until the Galaxy A15 arrives.
 - No real iPhone or iPad hardware.
@@ -97,11 +97,12 @@ Result words: **Pass** = captured and looked right. **Fail** = a real problem (s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | iPhone 17e (small) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
 | iPhone 18 Pro Max (Dynamic Island) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
-| iPad (A16) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Not verified: the test tool did not select two titles, re-run pending | Pass | Pass | Pass | Pass |
+| iPad (A16) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (after a re-run, see notes) | Pass | Pass | Pass | Pass |
 | iPhone Duo, cover display only | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
 
 Notes on the table:
 
+- The first run of "Longest titles" on the iPad did not select "vii°. Super Locrian °7" or "bIII+. Lydian Augmented". The step was re-run on the iPad with a fixed test tool, and both titles were then selected and shown. The re-run shots are numbered 121 and higher in the iPad folders. The old shots 057 and 058 still show "MAJOR SCALE".
 - Every step ran once per orientation. Position checks cover all 7 positions with Show Scale Degrees off and on, starting from the app default (on). Result shots were taken with menus closed. One shot per menu was taken with the menu open.
 - The scale and key sample covers Natural Minor in A, Major Pentatonic in G and Harmonic Minor in E.
 - Saved-state check: key D, Natural Minor, Show Scale Degrees off and Flip Upside Down on were all kept after force quit and relaunch on all four simulators.
@@ -116,7 +117,7 @@ Notes on the table:
 | --- | --- | --- | --- |
 | F7 | All four | Cold launch: about 2 s of plain black after the app opens, then a dark blue fade, then the blue "GUITAR NOTE ATLAS" splash, then the main screen. There was no white flash (no full-white frame in any launch video). The main screen was found by the test tool about 4.2 to 6.7 s after launch on the phones (one slow first run: 11.5 s on the iPad). The simulator runs on a busy fanless M1 and is not a speed measure for a real device. The black screen is real in these simulators and should be looked at on a device. | `cold-launch.mp4` and `cold-launch-sheet.png` in each device folder |
 | F1 | iPhones, iPad, Duo | **Not seen.** "KEY CENTER - C#/Db" and "KEY CENTER - F#/Gb" show in full on the 17e, the 18 Pro Max and the Duo cover display. The iPad shows "KEY: F#/Gb". | `030-key-next-C--Db.png`, `057-…` per device |
-| F2 | iPhones, Duo | **Not seen.** The title for "vii°. Super Locrian °7" shows as "SUPER LOCRIAN DIM7" on the 17e, the 18 Pro Max and the Duo. iPad: **Not verified.** The test tool did not select this scale on the iPad in the first run. See the follow-up in this section. | `057-longest-title-vii-.-Super-Locrian-7.png` per device |
+| F2 | iPhones, Duo | **Not seen.** The title for "vii°. Super Locrian °7" shows as "SUPER LOCRIAN DIM7" on the 17e, the 18 Pro Max and the Duo. iPad: **Not seen.** After the re-run, the title shows "SUPER LOCRIAN DIM7" in both landscapes. In the first run the test tool did not select the scale, so those shots show "MAJOR SCALE" and do not count. | `057-longest-title-vii-.-Super-Locrian-7.png` per device |
 | F8 | iPhone Duo | The simulator showed only the cover display (466 x 678 pt) to the test tool. The inner display (2007 x 2853 px) could be captured as a still, but the app was not tested on it. **Folded and unfolded states and a mid-use fold could not be tested.** The simulator has no command to change the posture. The DeviceHub window controls need assistive access that the test machine does not have, and permissions were not changed. Toggling the display power with `simctl io screenConfig` did not fold the device. It blacked out both displays and killed touch until the simulator was rebooted. Do not use it. | `passive/` folder of the Duo session |
 
 ### Known gaps
@@ -126,6 +127,71 @@ Notes on the table:
 - No audio playback quality test, as agreed.
 - Only a small sample of scales and keys was checked.
 - Simulator screenshots, videos, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
+
+## Android emulators for #12 — December 11, 2026
+
+**These are emulators. They are not physical Android devices.** Phase 2 of the #12 regression pass. Emulator results do not replace the physical-device results in the first section, and they do not change them. Emulators were used only for these extra device types.
+
+### Build and setup
+
+| Item | Value |
+| --- | --- |
+| Package | `dev.com.guitarnoteatlas` |
+| Version | 3.0.0, versionCode 300 |
+| APK | The same local release APK as Phase 1 (`631dc04`, `arm64-v8a`). No EAS. |
+| System image | Android 16 (API 36), Google APIs, arm64-v8a. It was already installed (4.3 GB). **No download was needed.** |
+| Virtual devices | Made by copying the config of an existing virtual device, because `avdmanager` could not create devices with this image set. |
+| Pixel 2 emulator (no camera cutout) | Stand-in for the Galaxy A15. 1080 x 1920, 420 dpi. |
+| Pixel Tablet emulator | 1600 x 2560, 320 dpi. |
+| Pixel Fold emulator | Inner screen 1840 x 2208, 420 dpi. Outer screen 1080 x 2092. |
+| Test tool | The same script driver as Phase 1, with emulator fixes (see below). |
+
+### How the Pixel Fold folded state was made
+
+- At first the virtual device was **not foldable**: `adb emu fold` answered "Device is not foldable" and the screen stayed 1840 x 2208. That first run was stopped and is not counted.
+- The hinge and posture settings of the `pixel_fold` profile were then added to the virtual device config by hand. After that, `adb emu fold` put the device in the CLOSED state and `adb emu unfold` put it in the OPENED state. This was confirmed with `cmd device_state state`.
+- The emulator gives the outer display the size of the inner display in its window settings. The screenshot of the active display is 1080 x 2092 when CLOSED, which is the real outer size of the Pixel Fold. No size override was used in the counted runs.
+- The emulator has two displays. The screenshots are taken from the display that is on.
+- The first folded run also stopped at the lock screen of the outer display. The lock screen was dismissed after folding for the counted run.
+- So "folded" here means the real CLOSED posture of the emulator, with the 1080 x 2092 outer screen. It is a simulated fold, not a physical one.
+
+### Devices and results
+
+Result words: **Pass** = captured and looked right. **Fail** = a real problem (see findings). Counts are steps that passed and failed.
+
+| Device (emulator, not physical) | Orientation | Steps passed / failed | Cold launch and splash | 7 positions, degrees off and on | Header, menu, options, key picker | Options each alone | Footer | Longest titles | Scale and key sample | Tutorial right and left (23 pages each) | Audio player screens | Warm, relaunch, saved state |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pixel 2 emulator (no cutout) | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Fail, F1 and F2 | Pass | Pass | Pass | Pass |
+| Pixel Tablet emulator | Landscape left and right | 24 / 4 at first, 8 / 0 on re-run | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass (on re-run) | Pass (on re-run) |
+| Pixel Fold emulator, unfolded | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
+| Pixel Fold emulator, folded | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Fail, F1 | Pass | Pass | Pass | Pass |
+| Pixel Fold emulator, fold and unfold mid-use | Landscape left and right | 2 / 0 | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | Pass, see F10 |
+
+Notes on the table:
+
+- The Pixel Tablet emulator had 4 failed steps in the first run (audio, warm launch, saved state and one orientation check). They were caused by the test tool, not the app: `uiautomator` reported "could not get idle state" while playback animated. The test tool was changed to tap without reading the accessibility tree while playing, and all 8 re-run steps passed. The screenshots of the first run show the app playing normally.
+- Saved-state check: key D, Natural Minor, Show Scale Degrees off and Flip Upside Down on were all kept after force quit and relaunch on every emulator.
+- Cold launch, first frame (`am start -W` TotalTime, three runs): Pixel 2 emulator about 295 to 380 ms; Pixel Tablet emulator about 344 to 477 ms; Pixel Fold emulator about 267 to 315 ms. Time until the main screen was found by the test tool was about 2.5 to 2.9 s. That includes the polling cost and is a rough guide only.
+- Audio: playback quality was not tested, as agreed. Judge the player states by screenshots.
+
+### Findings
+
+| ID | Device | Finding | Evidence (not committed) |
+| --- | --- | --- | --- |
+| F1 | Pixel 2 emulator (no cutout), Pixel Fold folded | **Seen.** "KEY CENTER - F#/Gb" is cut to "KEY CENTER - F#/" with the longest title shown. Not seen on the Pixel Tablet emulator or on the Pixel Fold emulator unfolded, where "KEY: F#/Gb" shows in full. | `057-longest-title-vii-.-Super-Locrian-7.png` in each device folder |
+| F2 | Pixel 2 emulator (no cutout) | **Seen in 4 of 5 tries.** The header title was blank after the pick of "vii°. Super Locrian °7" in landscape left (first run and re-run) and in landscape right (re-run). The first landscape-right run showed "SUPER LOCRIAN DIM7". In the blank shots the fretboard shows the degrees 1 2 3 4 5 6 b7 7, which looks like a different scale. The Pixel 8 finding image from Phase 1 shows the same fretboard pattern. So this may be a scale selection problem and not only a blank title. Cause not investigated. The other emulators show "SUPER LOCRIAN DIM7" (F2 not seen). | `121-longest-title-vii-.-Super-Locrian-7.png`, `057-…` |
+| F3 (as in Phase 1) | Pixel 2 emulator, Pixel Fold folded | Phones stay portrait and the app draws its own landscape view. Left and right are the same picture, as on the physical phones. The tablet and the unfolded Fold rotate for real, and both landscapes were captured. | `orientation-check` lines in `notes.txt` |
+| F4 (as in Phase 1) | none | Not applicable. F4 is the Samsung desktop windowing on the Galaxy Tab A11. Not seen on these emulators. | notes |
+| F10 | Pixel Fold emulator, fold cycle | Mid-use fold and unfold: key D and the app process were kept over two fold and unfold cycles, in both orientations. At the start, unfolded, the app used the tablet layout in landscape (2208 x 1840). After a fold and unfold, the screenshot is 1840 x 2208 portrait, and the app shows the phone layout in a band with black bars above and below. The landscape rotation did not come back after unfolding in this test. Cause not investigated. It may be linked to the test rotation setting. Check on a real Pixel Fold. | `pixel-fold-emulator-fold-cycle/*/fold-cycle-*.png` |
+
+### Known gaps
+
+- Not physical devices. Not verified: real touch, real speed, camera cutout behavior on a real A15, real fold hardware, thermal behavior and memory.
+- The Pixel 2 emulator is a stand-in for the Galaxy A15. It is not the A15.
+- The folded Fold is a simulated posture. The half-open posture was not tested.
+- F10 needs a check on a real foldable.
+- The cause of F2 on the Pixel 2 emulator (blank title versus wrong scale) is not known.
+- Emulator screenshots, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
 
 ## Duo inner-screen tablet adaptation — October 11, 2026
 
