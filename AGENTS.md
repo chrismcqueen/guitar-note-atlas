@@ -112,6 +112,16 @@
 | `ipad-a16` | Simulator | iOS 27.2 | 27.2 | 2026-12-11 |
 | `iphone-duo` | Simulator | iOS 27.2 | 27.2 | 2026-12-11 |
 
+### Contact sheets
+
+- Each device has one contact sheet per orientation: `contact-landscape-left` and `contact-landscape-right`. Each sheet has a PNG and an HTML file.
+- The PNG is a grid of every screenshot in that orientation, in step order. The sheets made so far use 6 columns. The PNG has no captions.
+- The HTML file adds a heading with the device, the orientation and the date, and a note with the build and the commit. It puts the file name under each thumbnail. It ends with the run log, which has timestamps.
+- The HTML file uses relative image paths. It has no links.
+- The Pixel Fold emulator keeps its sheets inside each fold-state folder: `folded/`, `unfolded/` and `fold-cycle/`.
+- When you replace a baseline image in an orientation, regenerate the contact sheet PNG for that orientation. Update the HTML file too if the file list or the run log changed.
+- For a reader's guide to this folder, see `screenshots/README.md`.
+
 ### Add a new device
 
 1. Create `screenshots/<device>/` with the device-only name.
