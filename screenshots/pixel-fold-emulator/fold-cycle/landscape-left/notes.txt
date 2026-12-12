@@ -1,0 +1,16 @@
+17:32:48 | fold-cycle | emu unfold -> OK
+17:32:52 | fold-cycle | display ready: True
+17:33:18 | fold-cycle | unfolded: wm size (2208, 1840), key KEY: D, scale MAJOR SCALE, pid 3430
+17:33:18 | fold-cycle | emu fold -> OK
+17:33:26 | fold-cycle | device state: Committed state: DeviceState{identifier=0, name='CLOSED', app_accessible=true, cancel_when_requester ; display ready: True
+17:33:30 | fold-cycle | folded: wm size (1080, 2092), key KEY CENTER - D, scale MAJOR SCALE, pid 3430
+17:33:30 | fold-cycle | emu unfold -> OK
+17:33:37 | fold-cycle | device state: Committed state: DeviceState{identifier=2, name='OPENED', app_accessible=true, cancel_when_requester
+17:33:41 | fold-cycle | unfolded again: wm size (1840, 2208), key KEY CENTER - D, scale MAJOR SCALE, pid 3430
+17:33:41 | fold-cycle | emu fold -> OK
+17:33:49 | fold-cycle | device state: Committed state: DeviceState{identifier=0, name='CLOSED', app_accessible=true, cancel_when_requester ; display ready: True
+17:33:53 | fold-cycle | folded: wm size (1080, 2092), key KEY CENTER - D, scale MAJOR SCALE, pid 3430
+17:33:54 | fold-cycle | emu unfold -> OK
+17:34:00 | fold-cycle | device state: Committed state: DeviceState{identifier=2, name='OPENED', app_accessible=true, cancel_when_requester
+17:34:04 | fold-cycle | unfolded again: wm size (1840, 2208), key KEY CENTER - D, scale MAJOR SCALE, pid 3430
+17:34:09 | fold-cycle | fold cycle: key kept and process kept -> PASS
