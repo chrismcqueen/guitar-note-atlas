@@ -48,14 +48,14 @@ Notes on the table:
 
 ### Findings
 
-| ID | Device | Finding | Evidence (not committed) |
+| ID | Device | Finding | Evidence (images in this repo) |
 | --- | --- | --- | --- |
-| F1 | Pixel 8, both orientations | "KEY CENTER - C#/Db" and the other long key names are cut off. The title shows "KEY CENTER - C#/" and the flat name is missing. The Pixel 4a shows the full text, but with little room before the arrows. Cause not investigated. Long titles such as "F#/Gb" and "D#/Eb" are affected the same way. | `finding-pixel8-key-center-clipped.png` |
-| F2 | Pixel 8 and Pixel 4a, both orientations | The scale title in the header is blank for the scale "vii°. Super Locrian °7". The scale itself is selected and the fretboard changes. The tablet shows "SUPER LOCRIAN DIM7" for the same scale. | `finding-phones-blank-scale-title-super-locrian-pixel8.png`, `...-pixel4a.png` |
-| F3 | Pixel 8 and Pixel 4a | Phones are locked to portrait and the app draws its own landscape view. Android reports ROTATION_0 for both "landscape left" and "landscape right", and the left and right screenshots are the same. A landscape-left versus landscape-right difference cannot be shown on these phones. | `orientation-check` lines in each device's `notes.txt` |
-| F4 | Galaxy Tab A11 | Samsung desktop windowing: after every force stop and cold launch the app opens in a freeform window (with a title bar, status bar and bottom taskbar). The status bar stays visible in that window, and the window does not behave like the full-screen landscape app until it is made full screen. A person had to make it full screen by hand before the main run; after that, each cold launch reopened it in a window again. The test tool tapped the window's full-screen button after each launch. Launch screenshots (`cold-launch-*`, `samsung-windowed-before-fullscreen`) show the windowed state. Main captures were taken in full screen. In landscape right the full-screen button did not always take effect, and a retry was needed after an accidental tutorial open. | `finding-samsung-windowed-on-launch.png` |
-| F5 | Galaxy Tab A11 | The menu titles on the tablet use different text than the phones for the same scales (for example "vii°. Super Locrian" with no "°7", and "FULLY DIMINISHED 7 ARP" versus "FULLY-DIM 7 ARP"). This is probably intended; noted only for the test scripts. | `notes.txt` |
-| F6 | all three | The play and stop screens could not be confirmed by the test tool. Judge by screenshots. No sound was tested. | `audio-*` screenshots |
+| F1 | Pixel 8, both orientations | "KEY CENTER - C#/Db" and the other long key names are cut off. The title shows "KEY CENTER - C#/" and the flat name is missing. The Pixel 4a shows the full text, but with little room before the arrows. Cause not investigated. Long titles such as "F#/Gb" and "D#/Eb" are affected the same way. | [Pixel 8 finding image](screenshots/pixel-8/finding-pixel8-key-center-clipped.png); [Pixel 8 key picker, landscape left](screenshots/pixel-8/landscape-left/030-key-next-C--Db.png); [Pixel 4a, same key, not cut off](screenshots/pixel-4a/landscape-left/030-key-next-C--Db.png) |
+| F2 | Pixel 8 and Pixel 4a, both orientations | The scale title in the header is blank for the scale "vii°. Super Locrian °7". The scale itself is selected and the fretboard changes. The tablet shows "SUPER LOCRIAN DIM7" for the same scale. | [Pixel 8](screenshots/pixel-8/finding-phones-blank-scale-title-super-locrian-pixel8.png); [Pixel 4a](screenshots/pixel-4a/finding-phones-blank-scale-title-super-locrian-pixel4a.png); [Tab A11 shows the title](screenshots/galaxy-tab-a11/landscape-left/9L13-longest-title-vii-.-Super-Locrian-7.png) |
+| F3 | Pixel 8 and Pixel 4a | Phones are locked to portrait and the app draws its own landscape view. Android reports ROTATION_0 for both "landscape left" and "landscape right", and the left and right screenshots are the same. A landscape-left versus landscape-right difference cannot be shown on these phones. | [Pixel 8 left](screenshots/pixel-8/landscape-left/001-orientation-check-main.png); [Pixel 8 right](screenshots/pixel-8/landscape-right/001-orientation-check-main.png); [Pixel 4a left](screenshots/pixel-4a/landscape-left/001-orientation-check-main.png); [Pixel 4a right](screenshots/pixel-4a/landscape-right/001-orientation-check-main.png); `orientation-check` lines in each device's `notes.txt` |
+| F4 | Galaxy Tab A11 | Samsung desktop windowing: after every force stop and cold launch the app opens in a freeform window (with a title bar, status bar and bottom taskbar). The status bar stays visible in that window, and the window does not behave like the full-screen landscape app until it is made full screen. A person had to make it full screen by hand before the main run; after that, each cold launch reopened it in a window again. The test tool tapped the window's full-screen button after each launch. Launch screenshots (`cold-launch-*`, `samsung-windowed-before-fullscreen`) show the windowed state. Main captures were taken in full screen. In landscape right the full-screen button did not always take effect, and a retry was needed after an accidental tutorial open. | [Samsung freeform window on launch](screenshots/galaxy-tab-a11/finding-samsung-windowed-on-launch.png) |
+| F5 | Galaxy Tab A11 | The menu titles on the tablet use different text than the phones for the same scales (for example "vii°. Super Locrian" with no "°7", and "FULLY DIMINISHED 7 ARP" versus "FULLY-DIM 7 ARP"). This is probably intended; noted only for the test scripts. | [Tab A11 notes](screenshots/galaxy-tab-a11/landscape-left/notes.txt) |
+| F6 | all three | The play and stop screens could not be confirmed by the test tool. Judge by screenshots. No sound was tested. | [Pixel 8](screenshots/pixel-8/landscape-left/110-audio-playing-stop-icon.png); [Pixel 4a](screenshots/pixel-4a/landscape-left/110-audio-playing-stop-icon.png); [Tab A11](screenshots/galaxy-tab-a11/landscape-left/111-audio-playing-stop-icon.png) |
 
 Checked and fine:
 
@@ -72,7 +72,7 @@ Checked and fine:
 - No Android phone without a cutout until the Galaxy A15 arrives.
 - No real iPhone or iPad hardware.
 - Not verified: audio sound and playback quality; every option combination; every scale and key (only a small sample); behavior on other Android versions; a loading state of the audio player; battery, memory and long-run speed; a screen reader or large font size on the phones. The tablet had system font scale 1.15; the phones had 1.0.
-- Real-device screenshots, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
+- Real-device screenshots, contact sheets, launch videos and notes are in `screenshots/<device>/` (`pixel-8`, `pixel-4a`, `galaxy-tab-a11`). OS per device is in the table above and in `AGENTS.md`. Each folder is a baseline. A later pass replaces it in place, and git history keeps the old one.
 
 ## iOS simulators for #12 — December 11, 2026
 
@@ -95,10 +95,10 @@ Result words: **Pass** = captured and looked right. **Fail** = a real problem (s
 
 | Simulator | Orientation | Cold launch and splash | 7 positions, degrees off and on | Header, menu, options, key picker | Options each alone | Footer | Longest titles | Scale and key sample | Tutorial right and left (23 pages each) | Player screens | Warm, relaunch, saved state |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| iPhone 17e (small) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
-| iPhone 18 Pro Max (Dynamic Island) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
-| iPad (A16) | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (after a re-run, see notes) | Pass | Pass | Pass | Pass |
-| iPhone Duo, cover display only | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
+| iPhone 17e (small), iOS 27.2, Xcode 27.2 | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
+| iPhone 18 Pro Max (Dynamic Island), iOS 27.2, Xcode 27.2 | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
+| iPad (A16), iOS 27.2, Xcode 27.2 | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (after a re-run, see notes) | Pass | Pass | Pass | Pass |
+| iPhone Duo, cover display only, iOS 27.2, Xcode 27.2 | Landscape left and right | Pass, see F7 | Pass | Pass | Pass | Pass | Pass (F1 and F2 not seen) | Pass | Pass | Pass | Pass |
 
 Notes on the table:
 
@@ -113,12 +113,12 @@ Notes on the table:
 
 ### Findings
 
-| ID | Simulator | Finding | Evidence (not committed) |
+| ID | Simulator | Finding | Evidence (images in this repo) |
 | --- | --- | --- | --- |
-| F7 | All four | Cold launch: about 2 s of plain black after the app opens, then a dark blue fade, then the blue "GUITAR NOTE ATLAS" splash, then the main screen. There was no white flash (no full-white frame in any launch video). The main screen was found by the test tool about 4.2 to 6.7 s after launch on the phones (one slow first run: 11.5 s on the iPad). The simulator runs on a busy fanless M1 and is not a speed measure for a real device. The black screen is real in these simulators and should be looked at on a device. | `cold-launch.mp4` and `cold-launch-sheet.png` in each device folder |
-| F1 | iPhones, iPad, Duo | **Not seen.** "KEY CENTER - C#/Db" and "KEY CENTER - F#/Gb" show in full on the 17e, the 18 Pro Max and the Duo cover display. The iPad shows "KEY: F#/Gb". | `030-key-next-C--Db.png`, `057-…` per device |
-| F2 | iPhones, Duo | **Not seen.** The title for "vii°. Super Locrian °7" shows as "SUPER LOCRIAN DIM7" on the 17e, the 18 Pro Max and the Duo. iPad: **Not seen.** After the re-run, the title shows "SUPER LOCRIAN DIM7" in both landscapes. In the first run the test tool did not select the scale, so those shots show "MAJOR SCALE" and do not count. | `057-longest-title-vii-.-Super-Locrian-7.png` per device |
-| F8 | iPhone Duo | The simulator showed only the cover display (466 x 678 pt) to the test tool. The inner display (2007 x 2853 px) could be captured as a still, but the app was not tested on it. **Folded and unfolded states and a mid-use fold could not be tested.** The simulator has no command to change the posture. The DeviceHub window controls need assistive access that the test machine does not have, and permissions were not changed. Toggling the display power with `simctl io screenConfig` did not fold the device. It blacked out both displays and killed touch until the simulator was rebooted. Do not use it. | `passive/` folder of the Duo session |
+| F7 | All four | Cold launch: about 2 s of plain black after the app opens, then a dark blue fade, then the blue "GUITAR NOTE ATLAS" splash, then the main screen. There was no white flash (no full-white frame in any launch video). The main screen was found by the test tool about 4.2 to 6.7 s after launch on the phones (one slow first run: 11.5 s on the iPad). The simulator runs on a busy fanless M1 and is not a speed measure for a real device. The black screen is real in these simulators and should be looked at on a device. | [Pro Max launch sheet](screenshots/iphone-18-pro-max/landscape-left/cold-launch-sheet.png); [17e video](screenshots/iphone-17e/landscape-left/cold-launch.mp4); [Pro Max video](screenshots/iphone-18-pro-max/landscape-left/cold-launch.mp4); [iPad video](screenshots/ipad-a16/landscape-left/cold-launch.mp4); [Duo video](screenshots/iphone-duo/landscape-left/cold-launch.mp4) |
+| F1 | iPhones, iPad, Duo | **Not seen.** "KEY CENTER - C#/Db" and "KEY CENTER - F#/Gb" show in full on the 17e, the 18 Pro Max and the Duo cover display. The iPad shows "KEY: F#/Gb". | [17e](screenshots/iphone-17e/landscape-left/030-key-next-C--Db.png); [Pro Max](screenshots/iphone-18-pro-max/landscape-left/030-key-next-C--Db.png); [iPad](screenshots/ipad-a16/landscape-left/030-key-next-C--Db.png); [Duo](screenshots/iphone-duo/landscape-left/030-key-next-C--Db.png) |
+| F2 | iPhones, Duo | **Not seen.** The title for "vii°. Super Locrian °7" shows as "SUPER LOCRIAN DIM7" on the 17e, the 18 Pro Max and the Duo. iPad: **Not seen.** After the re-run, the title shows "SUPER LOCRIAN DIM7" in both landscapes. In the first run the test tool did not select the scale, so those shots show "MAJOR SCALE" and do not count. | [17e](screenshots/iphone-17e/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png); [Pro Max](screenshots/iphone-18-pro-max/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png); [Duo](screenshots/iphone-duo/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png); [iPad, re-run left](screenshots/ipad-a16/landscape-left/121-longest-title-vii-.-Super-Locrian-7.png); [iPad, re-run right](screenshots/ipad-a16/landscape-right/121-longest-title-vii-.-Super-Locrian-7.png) |
+| F8 | iPhone Duo | The simulator showed only the cover display (466 x 678 pt) to the test tool. The inner display (2007 x 2853 px) could be captured as a still, but the app was not tested on it. **Folded and unfolded states and a mid-use fold could not be tested.** The simulator has no command to change the posture. The DeviceHub window controls need assistive access that the test machine does not have, and permissions were not changed. Toggling the display power with `simctl io screenConfig` did not fold the device. It blacked out both displays and killed touch until the simulator was rebooted. Do not use it. | [cover display](screenshots/iphone-duo/passive/009-main-screen-default-cover.png); [inner display, still](screenshots/iphone-duo/passive/010-main-screen-default-inner-display.png); [notes](screenshots/iphone-duo/passive/notes.txt) |
 
 ### Known gaps
 
@@ -126,7 +126,7 @@ Notes on the table:
 - No iPhone Duo fold test (see F8). Only the cover display was driven.
 - No audio playback quality test, as agreed.
 - Only a small sample of scales and keys was checked.
-- Simulator screenshots, videos, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
+- Simulator screenshots, launch videos, contact sheets and notes are in `screenshots/<device>/` (`iphone-17e`, `iphone-18-pro-max`, `ipad-a16`, `iphone-duo`). Each folder is a baseline. A later pass replaces it in place, and git history keeps the old one.
 
 ## Android emulators for #12 — December 11, 2026
 
@@ -142,7 +142,7 @@ Notes on the table:
 | System image | Android 16 (API 36), Google APIs, arm64-v8a. It was already installed (4.3 GB). **No download was needed.** |
 | Virtual devices | Made by copying the config of an existing virtual device, because `avdmanager` could not create devices with this image set. |
 | Pixel 2 emulator (no camera cutout) | Stand-in for the Galaxy A15. 1080 x 1920, 420 dpi. |
-| Pixel Tablet emulator | 1600 x 2560, 320 dpi. |
+| Pixel Tablet emulator, Android 16 (API 36) | 1600 x 2560, 320 dpi. |
 | Pixel Fold emulator | Inner screen 1840 x 2208, 420 dpi. Outer screen 1080 x 2092. |
 | Test tool | The same script driver as Phase 1, with emulator fixes (see below). |
 
@@ -161,11 +161,11 @@ Result words: **Pass** = captured and looked right. **Fail** = a real problem (s
 
 | Device (emulator, not physical) | Orientation | Steps passed / failed | Cold launch and splash | 7 positions, degrees off and on | Header, menu, options, key picker | Options each alone | Footer | Longest titles | Scale and key sample | Tutorial right and left (23 pages each) | Audio player screens | Warm, relaunch, saved state |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pixel 2 emulator (no cutout) | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Fail, F1 and F2 | Pass | Pass | Pass | Pass |
-| Pixel Tablet emulator | Landscape left and right | 24 / 4 at first, 8 / 0 on re-run | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass (on re-run) | Pass (on re-run) |
-| Pixel Fold emulator, unfolded | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
-| Pixel Fold emulator, folded | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Fail, F1 | Pass | Pass | Pass | Pass |
-| Pixel Fold emulator, fold and unfold mid-use | Landscape left and right | 2 / 0 | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | Pass, see F10 |
+| Pixel 2 emulator (no cutout), Android 16 (API 36) | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Fail, F1 and F2 | Pass | Pass | Pass | Pass |
+| Pixel Tablet emulator, Android 16 (API 36) | Landscape left and right | 24 / 4 at first, 8 / 0 on re-run | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass (on re-run) | Pass (on re-run) |
+| Pixel Fold emulator, unfolded, Android 16 (API 36) | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass | Pass |
+| Pixel Fold emulator, folded, Android 16 (API 36) | Landscape left and right | 28 / 0 | Pass | Pass | Pass | Pass | Pass | Fail, F1 | Pass | Pass | Pass | Pass |
+| Pixel Fold emulator, fold and unfold mid-use, Android 16 (API 36) | Landscape left and right | 2 / 0 | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | not in this step | Pass, see F10 |
 
 Notes on the table:
 
@@ -176,13 +176,13 @@ Notes on the table:
 
 ### Findings
 
-| ID | Device | Finding | Evidence (not committed) |
+| ID | Device | Finding | Evidence (images in this repo) |
 | --- | --- | --- | --- |
-| F1 | Pixel 2 emulator (no cutout), Pixel Fold folded | **Seen.** "KEY CENTER - F#/Gb" is cut to "KEY CENTER - F#/" with the longest title shown. Not seen on the Pixel Tablet emulator or on the Pixel Fold emulator unfolded, where "KEY: F#/Gb" shows in full. | `057-longest-title-vii-.-Super-Locrian-7.png` in each device folder |
-| F2 | Pixel 2 emulator (no cutout) | **Seen in 4 of 5 tries.** The header title was blank after the pick of "vii°. Super Locrian °7" in landscape left (first run and re-run) and in landscape right (re-run). The first landscape-right run showed "SUPER LOCRIAN DIM7". In the blank shots the fretboard shows the degrees 1 2 3 4 5 6 b7 7, which looks like a different scale. The Pixel 8 finding image from Phase 1 shows the same fretboard pattern. So this may be a scale selection problem and not only a blank title. Cause not investigated. The other emulators show "SUPER LOCRIAN DIM7" (F2 not seen). | `121-longest-title-vii-.-Super-Locrian-7.png`, `057-…` |
-| F3 (as in Phase 1) | Pixel 2 emulator, Pixel Fold folded | Phones stay portrait and the app draws its own landscape view. Left and right are the same picture, as on the physical phones. The tablet and the unfolded Fold rotate for real, and both landscapes were captured. | `orientation-check` lines in `notes.txt` |
-| F4 (as in Phase 1) | none | Not applicable. F4 is the Samsung desktop windowing on the Galaxy Tab A11. Not seen on these emulators. | notes |
-| F10 | Pixel Fold emulator, fold cycle | Mid-use fold and unfold: key D and the app process were kept over two fold and unfold cycles, in both orientations. At the start, unfolded, the app used the tablet layout in landscape (2208 x 1840). After a fold and unfold, the screenshot is 1840 x 2208 portrait, and the app shows the phone layout in a band with black bars above and below. The landscape rotation did not come back after unfolding in this test. Cause not investigated. It may be linked to the test rotation setting. Check on a real Pixel Fold. | `pixel-fold-emulator-fold-cycle/*/fold-cycle-*.png` |
+| F1 | Pixel 2 emulator (no cutout), Pixel Fold folded | **Seen.** "KEY CENTER - F#/Gb" is cut to "KEY CENTER - F#/" with the longest title shown. Not seen on the Pixel Tablet emulator or on the Pixel Fold emulator unfolded, where "KEY: F#/Gb" shows in full. | [Pixel 2 emulator, affected](screenshots/pixel-2-emulator/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png); [Fold folded, affected](screenshots/pixel-fold-emulator/folded/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png); [Pixel Tablet, not affected](screenshots/pixel-tablet-emulator/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png); [Fold unfolded, not affected](screenshots/pixel-fold-emulator/unfolded/landscape-left/057-longest-title-vii-.-Super-Locrian-7.png) |
+| F2 | Pixel 2 emulator (no cutout), Android 16 (API 36) | **Seen in 4 of 5 tries.** The header title was blank after the pick of "vii°. Super Locrian °7" in landscape left (first run and re-run) and in landscape right (re-run). The first landscape-right run showed "SUPER LOCRIAN DIM7". In the blank shots the fretboard shows the degrees 1 2 3 4 5 6 b7 7, which looks like a different scale. The Pixel 8 finding image from Phase 1 shows the same fretboard pattern. So this may be a scale selection problem and not only a blank title. Cause not investigated. The other emulators show "SUPER LOCRIAN DIM7" (F2 not seen). | [blank title, left](screenshots/pixel-2-emulator/landscape-left/121-longest-title-vii-.-Super-Locrian-7.png); [blank title, right](screenshots/pixel-2-emulator/landscape-right/121-longest-title-vii-.-Super-Locrian-7.png); [title shown, first right run](screenshots/pixel-2-emulator/landscape-right/057-longest-title-vii-.-Super-Locrian-7.png) |
+| F3 (as in Phase 1) | Pixel 2 emulator, Pixel Fold folded | Phones stay portrait and the app draws its own landscape view. Left and right are the same picture, as on the physical phones. The tablet and the unfolded Fold rotate for real, and both landscapes were captured. | [Pixel 2 emulator](screenshots/pixel-2-emulator/landscape-left/001-orientation-check-main.png); [Fold folded](screenshots/pixel-fold-emulator/folded/landscape-left/001-orientation-check-main.png); `orientation-check` lines in each device's `notes.txt` |
+| F4 (as in Phase 1) | none | Not applicable. F4 is the Samsung desktop windowing on the Galaxy Tab A11. Not seen on these emulators. | Not applicable. See the Phase 1 finding image above. |
+| F10 | Pixel Fold emulator, fold cycle | Mid-use fold and unfold: key D and the app process were kept over two fold and unfold cycles, in both orientations. At the start, unfolded, the app used the tablet layout in landscape (2208 x 1840). After a fold and unfold, the screenshot is 1840 x 2208 portrait, and the app shows the phone layout in a band with black bars above and below. The landscape rotation did not come back after unfolding in this test. Cause not investigated. It may be linked to the test rotation setting. Check on a real Pixel Fold. | [unfolded, tablet layout](screenshots/pixel-fold-emulator/fold-cycle/landscape-left/001-fold-cycle-1-unfolded-key-D.png); [folded](screenshots/pixel-fold-emulator/fold-cycle/landscape-left/002-fold-cycle-2-folded.png); [unfolded again, portrait with bars](screenshots/pixel-fold-emulator/fold-cycle/landscape-left/003-fold-cycle-3-unfolded-again.png) |
 
 ### Known gaps
 
@@ -191,7 +191,7 @@ Notes on the table:
 - The folded Fold is a simulated posture. The half-open posture was not tested.
 - F10 needs a check on a real foldable.
 - The cause of F2 on the Pixel 2 emulator (blank title versus wrong scale) is not known.
-- Emulator screenshots, contact sheets and notes are kept outside the repo on the test machine. They are not committed.
+- Emulator screenshots, launch videos, contact sheets and notes are in `screenshots/<device>/` (`pixel-2-emulator`, `pixel-tablet-emulator`, `pixel-fold-emulator/{folded,unfolded,fold-cycle}`). Each folder is a baseline. A later pass replaces it in place, and git history keeps the old one.
 
 ## Duo inner-screen tablet adaptation — October 11, 2026
 
