@@ -12,6 +12,7 @@ import {
   getFooterGeometry,
   footerDegreeIndexFromGestureX,
   footerGestureDistance,
+  isDegreeChoiceSelected,
   toggleDegreeRange,
 } from "../../utils/footerSelection.mjs";
 
@@ -101,6 +102,7 @@ export const Footer = () => {
               e={d.e}
               selected={selected}
               altSelected={altSelected}
+              nextSelected={i + 1 < degrees.length && isDegreeChoiceSelected(globalState.scale.degrees, degrees[i + 1])}
               onTouchStart={(event) => {
                 dragStartIndex.current = i;
                 dragInitialDegrees.current = [...globalState.scale.degrees];
