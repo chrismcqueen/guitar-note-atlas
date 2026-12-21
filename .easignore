@@ -1,0 +1,23 @@
+node_modules/
+.expo/
+npm-debug.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+dist/
+/android/
+/ios/
+
+# macOS
+.DS_Store
+
+# Local Expo module build products
+/modules/display-geometry/android/build/
+/modules/display-geometry/android/.gradle/
+
+# Test evidence images and videos (not part of the app)
+screenshots/

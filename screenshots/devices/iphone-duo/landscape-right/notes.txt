@@ -1,0 +1,32 @@
+15:18:36 | orientation-check | requested orientation=landscape-right device=iPhone Duo deviceInfo points=678x466 pixels=2034x1398 window(hierarchy)=466x678 scale=3.0
+15:18:36 | orientation-check | screenshot pixels: 1398x2034 (portrait framebuffer)
+15:18:36 | orientation-check | app axes (down,right)=((-1, 0), (0, 1)) rotated-shell=True
+15:19:15 | cold-launch-splash | cold launch simctl-launch call (ms) x3: [197, 223, 226]; main UI found by hierarchy within s: ['4.2', '4.3', '4.2']
+15:19:32 | reset | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:19:39 | positions-1-to-7 | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:20:05 | positions-1-to-7 | positions (degrees-off) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+15:20:29 | positions-1-to-7 | positions (degrees-on) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+15:20:40 | header-menu-options-key | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:21:09 | options-each-alone | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:22:48 | footer-clear-undo-all-enharmonic | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:22:56 | footer-clear-undo-all-enharmonic | footer labels after Clear: ['Undo', 'All']
+15:23:33 | longest-scale-titles | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:23:58 | longest-scale-titles | title shown for ['vii°. Super Locrian °7', 'vii°. Super Locrian']: 'SUPER LOCRIAN DIM7' ; key label 'KEY CENTER - F#/Gb'
+15:24:04 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY CENTER - F#/Gb'
+15:24:17 | longest-scale-titles | title shown for ['Fully-Diminished 7', 'Fully-Diminished 7 Arp']: 'FULLY-DIM 7 ARP' ; key label 'KEY CENTER - F#/Gb'
+15:24:26 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIM' ; key label 'KEY CENTER - F#/Gb'
+15:24:32 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MIN' ; key label 'KEY CENTER - F#/Gb'
+15:24:38 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIM' ; key label 'KEY CENTER - F#/Gb'
+15:25:01 | scale-key-sample | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:25:38 | tutorial-right-handed | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:26:38 | tutorial-right-handed | tutorial right pages: 23
+15:26:49 | tutorial-left-handed | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:27:45 | tutorial-left-handed | tutorial left pages: 23
+15:28:00 | audio-player-states | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:28:13 | audio-player-states | audio labels seen after Play: ['Stop audio']
+15:28:24 | audio-player-states | after Stop tap, audio labels: ['Play audio', 'Expand audio settings']
+15:28:30 | warm-launch-force-quit-relaunch | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:28:38 | warm-launch-force-quit-relaunch | warm launch (from home, process alive) simctl launch ms: 192, main UI found within 0.6s
+15:28:44 | warm-launch-force-quit-relaunch | force quit + relaunch simctl launch ms: 223, main UI found within 4.5s
+15:28:46 | persistence-after-relaunch | menu band along app-down axis: (-415, -53) (down=(-1, 0))
+15:29:20 | persistence-after-relaunch | persistence before=('KEY CENTER - D', 'NATURAL MINOR') after=('KEY CENTER - D', 'NATURAL MINOR') scaleDegrees=False upsideDown=True -> PASS
