@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { StyleSheet, View, Text, Pressable } from "react-native";
+import { Platform, StyleSheet, View, Text, Pressable } from "react-native";
 import { Store } from "../../Store";
 import { storeGlobalState } from "../utils/functions";
 
@@ -8,6 +8,7 @@ import { theme } from "../utils/theme";
 import { data } from "../../data";
 import { withPressedOpacity } from "../utils/pressable";
 import { nextKeyOffset } from "../utils/keyNavigation.mjs";
+import { PHONE_KEY_TITLE_PADDING, phoneKeyTitleBox } from "../utils/keyTitleLayout.mjs";
 import { useRepeatPress } from "../utils/useRepeatPress";
 import VerticalStepButtons from "./VerticalStepButtons";
 import { AUDIO_CONTROL_GROUP_WIDTH } from "./AudioControls";
@@ -69,7 +70,7 @@ const KeySelector = ({ compact = false, positionTitle }) => {
       {!positionTitle && <Pressable android_disableSound accessibilityLabel="Previous key" {...previousKeyPress} style={withPressedOpacity([styles.arrowContainer, styles.phoneArrow, { left: arrowInset }])}>
         <View style={[styles.arrow, styles.arrowLeft]}></View>
       </Pressable>}
-      <Text adjustsFontSizeToFit minimumFontScale={0.75} numberOfLines={1} style={[styles.title, styles.phoneTitle, positionTitle && { paddingHorizontal: 0 }, { width: titleWidth, marginLeft: -titleWidth / 2, fontSize: 31 * titleScale, letterSpacing: (positionTitle ? 5 : 7) * titleScale }]}>
+      <Text adjustsFontSizeToFit minimumFontScale={0.75} numberOfLines={1} style={[styles.title, styles.phoneTitle, phoneKeyTitleBox({ platform: Platform.OS, titleWidth, padding: positionTitle ? 0 : PHONE_KEY_TITLE_PADDING }), { fontSize: 31 * titleScale, letterSpacing: (positionTitle ? 5 : 7) * titleScale }]}>
         {positionTitle || `${shortKeyTitle ? "KEY:" : "KEY CENTER -"} ${globalState?.key.title}`}
       </Text>
       {!positionTitle && <Pressable android_disableSound accessibilityLabel="Next key" {...nextKeyPress} style={withPressedOpacity([styles.arrowContainer, styles.phoneArrow, { right: arrowInset }])}>

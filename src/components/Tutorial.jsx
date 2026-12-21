@@ -5,6 +5,7 @@ import { Store } from "../../Store";
 import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { withPressedOpacity } from "../utils/pressable";
+import { tutorialBackBottom } from "../utils/tutorialLayout.mjs";
 
 const tabletRightPages = [
   require("../../assets/tutorial/right/01.png"), require("../../assets/tutorial/right/02.png"), require("../../assets/tutorial/right/03.png"),
@@ -55,6 +56,7 @@ const IOS_LANDSCAPE_CUTOUT_INSET = 72;
 const Tutorial = () => {
   const { dimensions, globalState, overlayInsets: insets, setShowTutorial } = useContext(Store);
   const [page, setPage] = useState(0);
+  const [overlayHeight, setOverlayHeight] = useState(0);
   const isTablet = dimensions.width >= 1000 && dimensions.height >= 550;
   const reportedSideInset = isTablet
     ? Math.max(insets.left, insets.right)
@@ -86,7 +88,7 @@ const Tutorial = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={(event) => setOverlayHeight(event.nativeEvent.layout.height)}>
       <Pressable
         android_disableSound
         accessibilityLabel="Next tutorial page"
@@ -125,7 +127,12 @@ const Tutorial = () => {
           style={[
             styles.back,
             {
-              bottom: Math.max(insets.bottom, isTablet ? 12 : 18),
+              bottom: tutorialBackBottom({
+                page,
+                isTablet,
+                imageHeight: overlayHeight || dimensions.height,
+                insetBottom: insets.bottom,
+              }),
               left: sideInset + 12,
             },
           ]}
