@@ -106,3 +106,16 @@ export const footerSelectedFillOverlap = ({ platform, pixelRatio, viewportScale 
   if (!(pixelRatio > 0) || !(viewportScale > 0)) return 0;
   return Math.ceil(2 / viewportScale) / pixelRatio;
 };
+
+// Android only. At some densities (seen at 420dpi) the footer's blue bottom
+// border is drawn with an anti-aliased inner edge, leaving one half-blended
+// pixel row between the degree boxes and the border. Under a selected box
+// that row shows as a faint lighter line. A selected box extends its fill
+// below its bottom edge over that row; the border underneath is the same
+// blue, so no visible edge moves. Unselected boxes never extend. Same size
+// rule as the side overlap; iOS and web return 0.
+export const footerSelectedFillBottomOverlap = ({ platform, pixelRatio, viewportScale = 1, selected }) => {
+  if (platform !== "android" || !selected) return 0;
+  if (!(pixelRatio > 0) || !(viewportScale > 0)) return 0;
+  return Math.ceil(2 / viewportScale) / pixelRatio;
+};

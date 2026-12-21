@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { footerSelectedFillOverlap, getFooterGeometry } from "../src/utils/footerSelection.mjs";
+import { footerSelectedFillBottomOverlap, footerSelectedFillOverlap, getFooterGeometry } from "../src/utils/footerSelection.mjs";
 import { getAppViewport } from "../src/utils/orientation.mjs";
 
 // Models Yoga's pixel-grid rounding for the footer's twelve degree boxes:
@@ -86,4 +86,31 @@ test("iOS and web keep the exact old footer rendering", () => {
 test("unselected boxes and the last box never extend", () => {
   assert.equal(footerSelectedFillOverlap({ platform: "android", pixelRatio: 2.625, selected: false, nextSelected: true }), 0);
   assert.equal(footerSelectedFillOverlap({ platform: "android", pixelRatio: 2.625, selected: true, nextSelected: false }), 0);
+});
+
+// Issue: a half-blended pixel row between the degree boxes and the blue
+// bottom border at 420dpi shows as a faint line under selected boxes.
+test("Android selected boxes extend their fill at least two device pixels over the bottom border", () => {
+  for (const density of [2.625, 2, 2.75, 3, 3.5]) {
+    for (const viewportScale of [1, 0.84]) {
+      const overlap = footerSelectedFillBottomOverlap({ platform: "android", pixelRatio: density, viewportScale, selected: true });
+      assert.ok(overlap * density * viewportScale >= 2);
+      // Stays inside the 8pt blue border below the row.
+      assert.ok(overlap <= 8);
+    }
+  }
+  assert.equal(footerSelectedFillBottomOverlap({ platform: "android", pixelRatio: 2.625, selected: true }), 2 / 2.625);
+});
+
+test("unselected boxes, iOS and web never extend the fill below the row", () => {
+  assert.equal(footerSelectedFillBottomOverlap({ platform: "android", pixelRatio: 2.625, selected: false }), 0);
+  for (const platform of ["ios", "web"]) {
+    assert.equal(footerSelectedFillBottomOverlap({ platform, pixelRatio: 3, viewportScale: 1, selected: true }), 0);
+  }
+});
+
+test("bottom overlap leaves the side overlap between selected boxes unchanged", () => {
+  const { boxes } = degreeBoxEdges({ ...pixel10, platform: "android" });
+  assert.deepEqual(uncoveredSeams(boxes, "fillRight"), []);
+  assert.equal(footerSelectedFillOverlap({ platform: "android", pixelRatio: 2.625, viewportScale: 1, selected: true, nextSelected: false }), 0);
 });
