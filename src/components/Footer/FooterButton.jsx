@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Text, StyleSheet, Pressable } from "react-native";
 import { Store } from "../../../Store";
 
+import { font } from "../../utils/font";
 import { theme } from "../../utils/theme";
 import { getFooterGeometry } from "../../utils/footerSelection.mjs";
 import { TABLET_FOOTER_BUTTON_HEIGHT } from "../../utils/practiceLayout.mjs";
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   label: {
-    fontFamily: "blackout",
+    fontFamily: font("blackout"),
     fontSize: 23,
     color: theme.colors.lightBlue,
     textAlign: "center",

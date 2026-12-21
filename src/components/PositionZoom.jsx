@@ -7,6 +7,7 @@ import coordinates from "../../data/positionCoordinates.json";
 import DegreeLabel from "./Neck/DegreeLabel";
 import { getScaleDegreeLabel } from "../utils/music.mjs";
 import { getPosition, positionBandVerticalGeometry, positionFingerLabelY, positionStartFret, stepPosition } from "../utils/positions.mjs";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { withPressedOpacity } from "../utils/pressable";
 import { useRepeatPress } from "../utils/useRepeatPress";
@@ -172,7 +173,7 @@ const PositionZoom = ({ compact = false, height }) => {
         );
       })}
       {labels.map((label, index) => (
-        <SvgText key={label + index} x={horizontalOffset + (globalState.options.leftHand ? labels.length - 1 - index : index) * SPACING_X + SPACING_X / 2} y={fingerLabelY} textAnchor="middle" fontFamily="jrHand" fontSize={fingerLabelFontSize} fill={theme.colors.black}>
+        <SvgText key={label + index} x={horizontalOffset + (globalState.options.leftHand ? labels.length - 1 - index : index) * SPACING_X + SPACING_X / 2} y={fingerLabelY} textAnchor="middle" fontFamily={font("jrHand")} fontSize={fingerLabelFontSize} fill={theme.colors.black}>
           {label}
         </SvgText>
       ))}

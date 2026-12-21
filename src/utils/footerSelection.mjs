@@ -92,3 +92,17 @@ export const toggleDegreeRange = (initialDegrees, choices, startIndex, currentIn
 
   return nextDegrees.sort((a, b) => a - b);
 };
+
+// Android only (issue #62). Yoga rounds a child's position relative to its
+// parent but its width from absolute edges, so when the degree row starts on
+// a fractional pixel, neighbouring boxes can end up one pixel apart. On
+// Android that pixel shows the footer background between two selected boxes.
+// A selected box whose right neighbour is also selected extends its fill past
+// its right edge; the neighbour draws over the overlap in the same colour, so
+// no visible edge moves. The overlap is in canvas points and always covers at
+// least two device pixels after the canvas scale. iOS and web return 0.
+export const footerSelectedFillOverlap = ({ platform, pixelRatio, viewportScale = 1, selected, nextSelected }) => {
+  if (platform !== "android" || !selected || !nextSelected) return 0;
+  if (!(pixelRatio > 0) || !(viewportScale > 0)) return 0;
+  return Math.ceil(2 / viewportScale) / pixelRatio;
+};

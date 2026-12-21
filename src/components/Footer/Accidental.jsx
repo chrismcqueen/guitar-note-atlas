@@ -1,4 +1,5 @@
 import { Text, StyleSheet } from "react-native";
+import { font } from "../../utils/font";
 
 export const Accidental = ({ children }) => {
   return <Text style={styles.accidental}>{children}</Text>;
@@ -6,6 +7,6 @@ export const Accidental = ({ children }) => {
 
 const styles = StyleSheet.create({
   accidental: {
-    fontFamily: "opus",
+    fontFamily: font("opus"),
   },
 });

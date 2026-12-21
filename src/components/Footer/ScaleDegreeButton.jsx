@@ -1,17 +1,19 @@
 import React, { useContext } from "react";
-import { Pressable } from "react-native";
+import { PixelRatio, Platform, Pressable, View } from "react-native";
 import Svg from "react-native-svg";
 import { Store } from "../../../Store";
+import { ViewportContext } from "../ViewportContext";
 
 import DegreeLabel from "../Neck/DegreeLabel";
 import { useFooter } from "./useFooter";
 import { theme } from "../../utils/theme";
-import { getFooterGeometry } from "../../utils/footerSelection.mjs";
+import { footerSelectedFillOverlap, getFooterGeometry } from "../../utils/footerSelection.mjs";
 import { TABLET_FOOTER_BUTTON_HEIGHT } from "../../utils/practiceLayout.mjs";
 
 export const ScaleDegreeButton = (props) => {
   const { dimensions, footerInsets: insets, globalState, setGlobalState } = useContext(Store);
-  const { selected, altSelected, d, e, onTouchStart } = props;
+  const { scale: viewportScale } = useContext(ViewportContext);
+  const { selected, altSelected, nextSelected, d, e, onTouchStart } = props;
   const { getScaleDegree, getMatchingScale } = useFooter();
   const isTablet = dimensions.width >= 1000 && dimensions.height >= 550;
   const { degreeWidth, scale } = getFooterGeometry(dimensions, insets);
@@ -25,6 +27,13 @@ export const ScaleDegreeButton = (props) => {
   const laneHeight = stacked ? height / 2 : height;
   const labelLaneHeight = laneHeight + (isTablet ? (stacked ? 4 : 8) : 0);
   const baseline = (labelLaneHeight + fontSize * 0.65) / 2;
+  const fillOverlap = footerSelectedFillOverlap({
+    platform: Platform.OS,
+    pixelRatio: PixelRatio.get(),
+    viewportScale,
+    selected: Boolean(selectedLabel),
+    nextSelected,
+  });
 
   const onPressScaleDegree = () => {
     const currentDegrees = globalState.scale.degrees;
@@ -56,6 +65,14 @@ export const ScaleDegreeButton = (props) => {
       onTouchStart={onTouchStart}
       style={{ flexShrink: 0, height, width: degreeWidth, backgroundColor: selectedLabel ? theme.colors.blue : theme.colors.white }}
     >
+      {fillOverlap > 0 && (
+        <View
+          accessible={false}
+          importantForAccessibility="no-hide-descendants"
+          pointerEvents="none"
+          style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: -fillOverlap, backgroundColor: theme.colors.blue }}
+        />
+      )}
       <Svg accessible={false} pointerEvents="none" width={degreeWidth} height={height} viewBox={`0 0 ${degreeWidth} ${height}`}>
         <DegreeLabel label={selectedLabel || getScaleDegree(d)} fill={fill} fontSize={fontSize} x={degreeWidth / 2} y={baseline} />
         {stacked && <DegreeLabel label={getScaleDegree(e)} fill={fill} fontSize={fontSize} x={degreeWidth / 2} y={baseline + laneHeight} />}

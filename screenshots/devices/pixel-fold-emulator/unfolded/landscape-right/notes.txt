@@ -1,0 +1,19 @@
+17:59:23 | orientation-check | orientation=landscape-right accel=0 user_rotation=3 display mCurrentRotation=ROTATION_270 | task: * Task{a7fadf4 #32 type=standard A=10213:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}       * Task{a7fadf4 #32 type=standard A=10213:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+17:59:45 | cold-launch-splash | cold launch TotalTime (first frame, ms) x3: [302, 287, 297]; main UI found by dump within s: ['2.8', '2.8', '2.8']
+18:01:00 | positions-1-to-7 | positions (degrees-off) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+18:01:36 | positions-1-to-7 | positions (degrees-on) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+18:05:00 | footer-clear-undo-all-enharmonic | footer labels after Clear: ['Undo', 'Undo', 'All', 'All']
+18:07:09 | footer-clear-undo-all-enharmonic | re-selecting Major Scale did not restore it (title 'CHROMATIC SCALE'); selecting Natural Minor first
+18:08:24 | longest-scale-titles | title shown for ['vii°. Super Locrian °7', 'vii°. Super Locrian']: 'SUPER LOCRIAN DIM7' ; key label 'KEY: F#/Gb'
+18:08:37 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY: F#/Gb'
+18:10:09 | longest-scale-titles | title shown for ['Fully-Diminished 7', 'Fully-Diminished 7 Arp']: 'FULLY DIMINISHED 7 ARP' ; key label 'KEY: F#/Gb'
+18:11:43 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIMINISHED' ; key label 'KEY: F#/Gb'
+18:11:55 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MINOR' ; key label 'KEY: F#/Gb'
+18:12:08 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIMINISHED' ; key label 'KEY: F#/Gb'
+18:15:47 | tutorial-right-handed | tutorial right pages: 23
+18:17:40 | tutorial-left-handed | tutorial left pages: 23
+18:19:13 | audio-player-states | audio state after Play: None
+18:19:22 | audio-player-states | after Stop tap, button label: ['Play audio', 'Expand audio settings']
+18:19:39 | warm-launch-force-quit-relaunch | warm launch (from home, process alive) TotalTime ms: 54, main UI found within 2.7s
+18:19:46 | warm-launch-force-quit-relaunch | force quit + relaunch TotalTime ms: 307, main UI found within 2.8s
+18:20:44 | persistence-after-relaunch | persistence before=('KEY: D', 'NATURAL MINOR') after=('KEY: D', 'NATURAL MINOR') scaleDegrees=False upsideDown=True -> PASS

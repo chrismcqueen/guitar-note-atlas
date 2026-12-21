@@ -5,6 +5,7 @@ import Svg, { Circle, Path, Rect, Text as SvgText } from "react-native-svg";
 import { OverlayStore, PositionVisibilityStore, Store } from "../../Store";
 import { monotonicNow } from "../utils/audioClock.mjs";
 import { MAX_TEMPO, MIN_TEMPO, NOTE_RATES, tempoFromTapTimes } from "../utils/audioSequence.mjs";
+import { font } from "../utils/font";
 import { theme } from "../utils/theme";
 import { withPressedOpacity } from "../utils/pressable";
 import { useRepeatPress } from "../utils/useRepeatPress";
@@ -208,7 +209,7 @@ export const AudioPopover = () => {
           <View accessible accessibilityRole="header" accessibilityLabel="Audio Settings" style={styles.title}>
             <Svg accessible={false} width="100%" height={32}>
               {/* Blackout's ink bounds at size 20 center on y=16 at this baseline. */}
-              <SvgText fill={theme.colors.black} fontFamily="blackout" fontSize={20} textAnchor="middle" x="50%" y={23.44}>AUDIO SETTINGS</SvgText>
+              <SvgText fill={theme.colors.black} fontFamily={font("blackout")} fontSize={20} textAnchor="middle" x="50%" y={23.44}>AUDIO SETTINGS</SvgText>
             </Svg>
           </View>
           <View accessible={false} style={styles.closeButton} />
@@ -268,13 +269,13 @@ export const AudioPopover = () => {
             <View accessible accessibilityLabel={`Subdivision: ${selectedNoteRate.name}`} style={styles.rateValue}>
               <Svg accessible={false} pointerEvents="none" width={74} height={18} viewBox="0 0 74 18">
                 {/* Fixed character lanes: adding a dot, triplet or second denominator digit never recenters the fraction. */}
-                {[...selectedNoteRate.label].map((character, index) => <SvgText key={index} fill={theme.colors.black} fontFamily="proletarsk" fontSize={15} x={24 + index * 8} y={14}>{character}</SvgText>)}
+                {[...selectedNoteRate.label].map((character, index) => <SvgText key={index} fill={theme.colors.black} fontFamily={font("proletarsk")} fontSize={15} x={24 + index * 8} y={14}>{character}</SvgText>)}
               </Svg>
               <Svg accessible={false} pointerEvents="none" width={30} height={24} viewBox="0 0 30 24">
                 {/* Fixed note origin/baseline: flags, dots and triplets never recenter the note. */}
-                <SvgText fill={theme.colors.black} fontFamily="opus" fontSize={16} x={12} y={21}>{selectedNoteRate.notation[0]}</SvgText>
-                {selectedNoteRate.notation.endsWith(".") && <SvgText fill={theme.colors.black} fontFamily="opus" fontSize={16} x={24} y={21}>.</SvgText>}
-                {selectedNoteRate.triplet && <SvgText fill={theme.colors.black} fontFamily="opus" fontSize={8} textAnchor="middle" x={27} y={9}>3</SvgText>}
+                <SvgText fill={theme.colors.black} fontFamily={font("opus")} fontSize={16} x={12} y={21}>{selectedNoteRate.notation[0]}</SvgText>
+                {selectedNoteRate.notation.endsWith(".") && <SvgText fill={theme.colors.black} fontFamily={font("opus")} fontSize={16} x={24} y={21}>.</SvgText>}
+                {selectedNoteRate.triplet && <SvgText fill={theme.colors.black} fontFamily={font("opus")} fontSize={8} textAnchor="middle" x={27} y={9}>3</SvgText>}
               </Svg>
             </View>
           </View>
@@ -302,7 +303,7 @@ const Toggle = ({ accessibilityLabel, icon, label, onPress, selected }) => (
 );
 
 const styles = StyleSheet.create({
-  bpm: { color: theme.colors.grey, fontFamily: "proletarsk", fontSize: 13, height: 24, lineHeight: 24, includeFontPadding: false, marginLeft: 2 },
+  bpm: { color: theme.colors.grey, fontFamily: font("proletarsk"), fontSize: 13, height: 24, lineHeight: 24, includeFontPadding: false, marginLeft: 2 },
   card: {
     backgroundColor: theme.colors.white,
     borderRadius: 10,
@@ -321,7 +322,7 @@ const styles = StyleSheet.create({
   dismissLayer: { backgroundColor: theme.colors.overlay, left: 0, position: "absolute", top: 0, zIndex: 0 },
   error: { color: "#A12622", fontSize: 12, marginTop: 8, textAlign: "center" },
   label: { flex: 1, height: 24 },
-  mobileHint: { color: theme.colors.grey, fontFamily: "proletarsk", fontSize: 12, lineHeight: 16, textAlign: "center" },
+  mobileHint: { color: theme.colors.grey, fontFamily: font("proletarsk"), fontSize: 12, lineHeight: 16, textAlign: "center" },
   sectionLabel: { marginTop: 12 },
   sectionRow: { marginTop: 3 },
   mixerIcon: { gap: 5, width: 24 },
@@ -334,8 +335,8 @@ const styles = StyleSheet.create({
   rateValue: { alignItems: "center", height: 42, width: 74 },
   settingsContent: { paddingBottom: 8 },
   tapTempoButton: { alignItems: "center", borderColor: theme.colors.blue, borderRadius: 4, borderWidth: 1.5, height: 38, justifyContent: "center", marginRight: 6, width: 42 },
-  tapTempoText: { color: theme.colors.blue, fontFamily: "proletarsk", fontSize: 13, lineHeight: 24, includeFontPadding: false },
-  tempoInput: { color: theme.colors.black, fontFamily: "proletarsk", fontSize: 19, height: 24, lineHeight: 24, includeFontPadding: false, padding: 0, textAlign: "right", width: 30 },
+  tapTempoText: { color: theme.colors.blue, fontFamily: font("proletarsk"), fontSize: 13, lineHeight: 24, includeFontPadding: false },
+  tempoInput: { color: theme.colors.black, fontFamily: font("proletarsk"), fontSize: 19, height: 24, lineHeight: 24, includeFontPadding: false, padding: 0, textAlign: "right", width: 30 },
   tempoWithoutHint: { marginTop: 0 },
   tempoRow: { alignItems: "center", flexDirection: "row", marginTop: 12 },
   tempoValue: { alignItems: "center", flexDirection: "row", justifyContent: "center", width: 74, paddingVertical: 10, marginVertical: -10 },
@@ -352,7 +353,7 @@ const styles = StyleSheet.create({
   triggerGroup: { position: "absolute", alignItems: "center", flexDirection: "row", gap: AUDIO_BUTTON_GAP, padding: AUDIO_TARGET_PADDING, zIndex: 300 },
   settingsTrigger: { height: 40, width: 38, borderRadius: 8 },
   errorDot: { position: "absolute", right: 0, top: 0, width: 8, height: 8, borderRadius: 4, backgroundColor: "#A12622" },
-  toggleLabel: { fontSize: 14, color: theme.colors.blue, fontFamily: "proletarsk" },
+  toggleLabel: { fontSize: 14, color: theme.colors.blue, fontFamily: font("proletarsk") },
   trigger: {
     alignItems: "center",
     backgroundColor: theme.colors.blue,

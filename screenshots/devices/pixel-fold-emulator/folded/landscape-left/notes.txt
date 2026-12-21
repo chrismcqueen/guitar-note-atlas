@@ -1,0 +1,18 @@
+18:26:21 | orientation-check | orientation=landscape-left accel=0 user_rotation=0 display mCurrentRotation=ROTATION_0 | task: * Task{8b55a8b #41 type=standard A=10213:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}       * Task{8b55a8b #41 type=standard A=10213:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+18:26:42 | cold-launch-splash | cold launch TotalTime (first frame, ms) x3: [315, 267, 269]; main UI found by dump within s: ['2.5', '2.5', '2.5']
+18:27:52 | positions-1-to-7 | positions (degrees-off) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+18:28:28 | positions-1-to-7 | positions (degrees-on) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+18:31:45 | footer-clear-undo-all-enharmonic | footer labels after Clear: ['Undo', 'Undo', 'All', 'All']
+18:34:53 | longest-scale-titles | title shown for ['vii°. Super Locrian °7', 'vii°. Super Locrian']: 'SUPER LOCRIAN DIM7' ; key label 'KEY CENTER - F#/Gb'
+18:35:04 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY CENTER - F#/Gb'
+18:36:37 | longest-scale-titles | title shown for ['Fully-Diminished 7', 'Fully-Diminished 7 Arp']: 'FULLY-DIM 7 ARP' ; key label 'KEY CENTER - F#/Gb'
+18:38:13 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIM' ; key label 'KEY CENTER - F#/Gb'
+18:38:25 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MIN' ; key label 'KEY CENTER - F#/Gb'
+18:38:36 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIM' ; key label 'KEY CENTER - F#/Gb'
+18:41:56 | tutorial-right-handed | tutorial right pages: 23
+18:43:42 | tutorial-left-handed | tutorial left pages: 23
+18:44:39 | audio-player-states | audio state after Play: None
+18:44:47 | audio-player-states | after Stop tap, button label: ['Play audio', 'Expand audio settings']
+18:45:03 | warm-launch-force-quit-relaunch | warm launch (from home, process alive) TotalTime ms: 52, main UI found within 2.2s
+18:45:09 | warm-launch-force-quit-relaunch | force quit + relaunch TotalTime ms: 289, main UI found within 2.5s
+18:46:03 | persistence-after-relaunch | persistence before=('KEY CENTER - D', 'NATURAL MINOR') after=('KEY CENTER - D', 'NATURAL MINOR') scaleDegrees=False upsideDown=True -> PASS

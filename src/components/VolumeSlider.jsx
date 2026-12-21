@@ -4,6 +4,7 @@ import { PanResponder, Platform, StyleSheet, Text, View } from 'react-native';
 import { ViewportContext } from "./ViewportContext";
 import { sliderFromVolume, volumePercent, volumeFromSlider } from '../utils/audioMix.mjs';
 import { isSliderDrag, SLIDER_INSET, sliderPositionAtX, sliderPositionForGesture } from '../utils/volumeSlider.mjs';
+import { font } from '../utils/font';
 import { theme } from '../utils/theme';
 import { audioSettingsStyles } from './audioSettingsStyles';
 
@@ -94,7 +95,7 @@ const VolumeSlider = ({ label, name, value, onChange }) => {
 const styles = StyleSheet.create({
   container: { marginTop: 12, width: '100%' },
   heading: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  value: { color: theme.colors.grey, fontFamily: 'proletarsk', fontSize: 14, lineHeight: 24, includeFontPadding: false, textAlign: 'right', width: 70 },
+  value: { color: theme.colors.grey, fontFamily: font("proletarsk"), fontSize: 14, lineHeight: 24, includeFontPadding: false, textAlign: 'right', width: 70 },
   slider: { height: 44, width: '100%', ...Platform.select({ web: { cursor: 'pointer', touchAction: 'pan-y' }, default: {} }) },
   track: { backgroundColor: theme.colors.neckLightGray, borderRadius: 2, height: 4, left: SLIDER_INSET, position: 'absolute', right: SLIDER_INSET, top: 20 },
   fill: { backgroundColor: theme.colors.blue, borderRadius: 2, height: 4, left: SLIDER_INSET, position: 'absolute', top: 20 },

@@ -1,0 +1,25 @@
+15:43:12 | orientation-check | orientation=landscape-left accel=0 user_rotation=0 display mCurrentRotation=ROTATION_0 | task: * Task{5c562cf #15 type=standard A=10213:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}       * Task{5c562cf #15 type=standard A=10213:dev.com.guitarnoteatlas U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+15:43:34 | cold-launch-splash | cold launch TotalTime (first frame, ms) x3: [380, 335, 295]; main UI found by dump within s: ['2.7', '2.5', '2.6']
+15:44:42 | positions-1-to-7 | positions (degrees-off) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+15:45:18 | positions-1-to-7 | positions (degrees-on) seen 7: ['5TH STRING // MIDDLE position', '5TH STRING // INDEX position', '6TH STRING // PINKY position', '6TH STRING // MIDDLE position', '6TH STRING // INDEX position', '4TH STRING // INDEX position', '5TH STRING // PINKY position']
+15:48:32 | footer-clear-undo-all-enharmonic | footer labels after Clear: ['Undo', 'Undo', 'All', 'All']
+15:51:33 | longest-scale-titles | title shown for ['vii°. Super Locrian °7', 'vii°. Super Locrian']: None ; key label 'KEY CENTER - F#/Gb'
+15:51:44 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY CENTER - F#/Gb'
+15:53:16 | longest-scale-titles | title shown for ['Fully-Diminished 7', 'Fully-Diminished 7 Arp']: 'FULLY-DIM 7 ARP' ; key label 'KEY CENTER - F#/Gb'
+15:54:52 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIM' ; key label 'KEY CENTER - F#/Gb'
+15:55:04 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MIN' ; key label 'KEY CENTER - F#/Gb'
+15:55:16 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIM' ; key label 'KEY CENTER - F#/Gb'
+15:58:35 | tutorial-right-handed | tutorial right pages: 23
+16:00:19 | tutorial-left-handed | tutorial left pages: 23
+16:01:13 | audio-player-states | audio state after Play: None
+16:01:21 | audio-player-states | after Stop tap, button label: ['Play audio', 'Expand audio settings']
+16:01:26 | audio-player-states | NOTE accessibility dumps did not report 'Stop audio' while playing (dumps fail while the UI animates); check the playing screenshots
+16:01:36 | warm-launch-force-quit-relaunch | warm launch (from home, process alive) TotalTime ms: 43, main UI found within 2.0s
+16:01:42 | warm-launch-force-quit-relaunch | force quit + relaunch TotalTime ms: 268, main UI found within 2.5s
+16:02:35 | persistence-after-relaunch | persistence before=('KEY CENTER - D', 'NATURAL MINOR') after=('KEY CENTER - D', 'NATURAL MINOR') scaleDegrees=False upsideDown=True -> PASS
+19:16:28 | longest-scale-titles | title shown for ['vii°. Super Locrian °7', 'vii°. Super Locrian']: None ; key label 'KEY CENTER - F#/Gb'
+19:16:40 | longest-scale-titles | title shown for 'bIII+. Lydian Augmented': 'LYDIAN AUGMENTED' ; key label 'KEY CENTER - F#/Gb'
+19:18:12 | longest-scale-titles | title shown for ['Fully-Diminished 7', 'Fully-Diminished 7 Arp']: 'FULLY-DIM 7 ARP' ; key label 'KEY CENTER - F#/Gb'
+19:19:48 | longest-scale-titles | title shown for 'Whole-Half Diminished': 'WHOLE-HALF DIM' ; key label 'KEY CENTER - F#/Gb'
+19:20:00 | longest-scale-titles | title shown for 'Double Harmonic Minor': 'DOUBLE HARM MIN' ; key label 'KEY CENTER - F#/Gb'
+19:20:12 | longest-scale-titles | title shown for 'Half-Whole Diminished': 'HALF-WHOLE DIM' ; key label 'KEY CENTER - F#/Gb'

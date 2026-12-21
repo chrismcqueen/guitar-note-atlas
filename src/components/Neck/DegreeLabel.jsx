@@ -1,5 +1,6 @@
 import React from "react";
 import { G, Text } from "react-native-svg";
+import { font } from "../../utils/font";
 
 const DegreeLabel = ({ fill, fontSize, label, x, y }) => {
   const text = String(label);
@@ -8,7 +9,7 @@ const DegreeLabel = ({ fill, fontSize, label, x, y }) => {
   const degree = hasAccidental ? text.slice(1) : text;
 
   if (!accidental) {
-    return <Text fill={fill} fontFamily="basicManual" fontSize={fontSize} textAnchor="middle" x={x} y={y}>{degree}</Text>;
+    return <Text fill={fill} fontFamily={font("basicManual")} fontSize={fontSize} textAnchor="middle" x={x} y={y}>{degree}</Text>;
   }
 
   const size = Number(fontSize);
@@ -20,8 +21,8 @@ const DegreeLabel = ({ fill, fontSize, label, x, y }) => {
 
   return (
     <G fill={fill} fontSize={size}>
-      <Text fontFamily="opus" textAnchor="middle" x={accidentalX} y={y}>{accidental}</Text>
-      <Text fontFamily="basicManual" textAnchor="middle" x={degreeX} y={y}>{degree}</Text>
+      <Text fontFamily={font("opus")} textAnchor="middle" x={accidentalX} y={y}>{accidental}</Text>
+      <Text fontFamily={font("basicManual")} textAnchor="middle" x={degreeX} y={y}>{degree}</Text>
     </G>
   );
 };
