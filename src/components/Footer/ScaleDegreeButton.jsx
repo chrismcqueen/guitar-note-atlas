@@ -7,7 +7,7 @@ import { ViewportContext } from "../ViewportContext";
 import DegreeLabel from "../Neck/DegreeLabel";
 import { useFooter } from "./useFooter";
 import { theme } from "../../utils/theme";
-import { footerSelectedFillOverlap, getFooterGeometry } from "../../utils/footerSelection.mjs";
+import { footerSelectedFillBottomOverlap, footerSelectedFillOverlap, getFooterGeometry } from "../../utils/footerSelection.mjs";
 import { TABLET_FOOTER_BUTTON_HEIGHT } from "../../utils/practiceLayout.mjs";
 
 export const ScaleDegreeButton = (props) => {
@@ -33,6 +33,12 @@ export const ScaleDegreeButton = (props) => {
     viewportScale,
     selected: Boolean(selectedLabel),
     nextSelected,
+  });
+  const fillBottomOverlap = footerSelectedFillBottomOverlap({
+    platform: Platform.OS,
+    pixelRatio: PixelRatio.get(),
+    viewportScale,
+    selected: Boolean(selectedLabel),
   });
 
   const onPressScaleDegree = () => {
@@ -65,12 +71,12 @@ export const ScaleDegreeButton = (props) => {
       onTouchStart={onTouchStart}
       style={{ flexShrink: 0, height, width: degreeWidth, backgroundColor: selectedLabel ? theme.colors.blue : theme.colors.white }}
     >
-      {fillOverlap > 0 && (
+      {(fillOverlap > 0 || fillBottomOverlap > 0) && (
         <View
           accessible={false}
           importantForAccessibility="no-hide-descendants"
           pointerEvents="none"
-          style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: -fillOverlap, backgroundColor: theme.colors.blue }}
+          style={{ position: "absolute", top: 0, bottom: -fillBottomOverlap, left: 0, right: -fillOverlap, backgroundColor: theme.colors.blue }}
         />
       )}
       <Svg accessible={false} pointerEvents="none" width={degreeWidth} height={height} viewBox={`0 0 ${degreeWidth} ${height}`}>
